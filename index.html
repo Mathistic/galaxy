@@ -1973,7 +1973,8 @@ function sayLine(file,txt,done){voiceStop(); let fin=false; const end=()=>{if(fi
     el.onended=()=>{if(VOICE_EL===me)VOICE_EL=null; end();}; el.onerror=()=>{if(VOICE_EL===me)VOICE_EL=null; speak();};
     el.play().catch(()=>{if(VOICE_EL!==me)return; VOICE_EL=null; speak();});   /* stopped on purpose: stay quiet */}catch(e){speak();}}
 function narrStop(){narrGen++; clearTimeout(narrT); voiceStop(); narrHide();}
-function narrTo(id){if(narrOn&&id!==SND_ID)sndTo(id); if(id===narrId&&narrOn&&narrT)return; narrId=id; if(!narrOn&&!showCC)return; narrStop(); if(!NARR[id])return;
+function narrTo(id){if(narrOn&&id!==SND_ID)sndTo(id); if(tour){narrId=id; narrGen++; clearTimeout(narrT); narrT=0; narrHide(); return;}   // the tour has its own voice: flying through a view must not cut it off
+  if(id===narrId&&narrOn&&narrT)return; narrId=id; if(!narrOn&&!showCC)return; narrStop(); if(!NARR[id])return;
   if((NARR_I[id]||0)>=NARR[id].length)NARR_I[id]=0;   // heard it all: start again
   const g=narrGen; narrT=setTimeout(()=>narrNext(g),1600);}   // wait until the view settles
 function narrNext(g){if(g!==narrGen)return; const voiced=narrOn&&!!ACX; if(!voiced&&!showCC)return; if(tour){narrHide();return;} const L=NARR[narrId], i=NARR_I[narrId]||0;
