@@ -2,7 +2,7 @@
 
 An interactive 3D journey from the inner planets out to the observable universe, at true scale, with a narrator, music, real sounds from space and maths questions for Years 7 to 12.
 
-**Open it:** https://mathistic.github.io/galaxy/ or https://galaxy-aop.pages.dev/
+**Open it:** https://mathistic.github.io/galaxy/ or https://universe-dhx.pages.dev/
 
 **Story:** [Are we in the Age of Aquarius?](https://mathistic.github.io/galaxy/age-of-aquarius.html)
 
