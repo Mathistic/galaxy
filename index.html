@@ -241,9 +241,9 @@ body.tiny.narrowUI header{padding:8px 10px;gap:6px}body.tiny.narrowUI header h1{
 @media (min-width:760px){.stage{min-height:360px}}@media (max-width:335px){body.tiny .orbsw{font-size:11px;gap:4px;padding:5px 6px 5px 5px}body.tiny .orbsw .knob{width:22px}body.tiny .orbsw[aria-checked="true"] .knob::after{left:9px}}
 body.tiny:not(.narrowUI) #caption,body.tiny:not(.narrowUI) #narr{font-size:13.5px;line-height:1.35;padding:8px 12px}body.tiny:not(.narrowUI) .timebar{gap:5px;padding:8px 10px}
 /* search sits in the top menu, beside Age of Aquarius (26 Dec 2026) */
-header .search{position:relative;left:auto;right:auto;top:auto;width:170px;flex:none}header .search .results{position:absolute;top:100%;left:auto;right:0;width:min(300px,calc(100vw - 24px))}
+header .search{position:relative;left:auto;right:auto;top:auto;width:236px;flex:none}header .search .results{position:absolute;top:100%;left:auto;right:0;width:min(300px,calc(100vw - 24px))}
 @media (max-width:800px){header .hbtns{position:relative}header .search{position:static}header .search .results{left:0;right:auto;top:calc(100% + 2px);width:min(300px,100%)}}
-header .hbtns{flex-wrap:nowrap}header .hbtns>button{white-space:nowrap}header .search input{height:100%;padding:7px 14px}
+header .hbtns{flex-wrap:nowrap}@media (max-width:520px){#theme .lg{display:none}}body.tiny:not(.narrowUI) header .search{width:176px}header .hbtns>button{white-space:nowrap}header .search input{height:100%;padding:7px 14px;text-overflow:ellipsis}@media (max-width:1000px){header .search{width:216px}header .search input{font-size:13px;padding:7px 12px}}@media (max-width:520px){header .search input{padding:7px 10px}}@media (max-width:380px){header .search input{font-size:12px;padding:7px 8px}}
 @media (max-width:520px){header .hbtns{width:100%}header .search{flex:1;width:auto;min-width:0}}
 @media (max-width:520px){#ageBtn{display:none}header{padding:10px 12px}.ladder{left:12px;transform:none;max-width:calc(100% - 70px)}.orbsw{left:12px}}
 .story figure.ph{margin:8px 0 10px}.story figure.ph img{width:100%;border-radius:8px;display:block}.story figure.ph figcaption{font-size:11px;opacity:.75;margin:4px 0 6px;line-height:1.35}.story .vfe{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
@@ -280,7 +280,7 @@ body.narrowUI #rungs{flex-wrap:wrap;justify-content:center;overflow:visible;row-
     <h1>Our Solar System in the Galaxy</h1>
     <p class="intro">The Sun carries the planets on a long journey around the centre of the Milky Way. Each line is the path a body has travelled. Click any object for its story.</p>
   </div>
-  <div class="hbtns"><button id="moreBtn" aria-expanded="false" aria-controls="moreDrawer">☰ More</button><div class="search" role="search"><input id="q" type="search" placeholder="Find a planet" aria-label="Find a planet, star or galaxy" title="Also finds stars, moons and galaxies" autocomplete="off" spellcheck="false"><div class="results" id="results" role="listbox" hidden></div></div><button id="ageBtn" onclick="openAge()">Age of Aquarius</button><button id="theme" aria-pressed="true">Paper</button></div>
+  <div class="hbtns"><button id="moreBtn" aria-expanded="false" aria-controls="moreDrawer">☰ More</button><div class="search" role="search"><input id="q" type="search" placeholder="Find a planet, moon, galaxy…" aria-label="Find a planet, moon, star or galaxy" autocomplete="off" spellcheck="false"><div class="results" id="results" role="listbox" hidden></div></div><button id="ageBtn" onclick="openAge()">Age of Aquarius</button><button id="theme" aria-pressed="true">Paper</button></div>
 </header>
 
 <div class="wrap">
@@ -1892,7 +1892,7 @@ $('cGC').onclick=()=>{stopTour();goTo({m:1});};
 function syncCentre(m){if(FOLLOW){$('cSun').setAttribute('aria-pressed','false');$('cGC').setAttribute('aria-pressed','false');return;}
   m<0.5?press($('cSun'),$('cGC')):press($('cGC'),$('cSun'));}
 $('theme').onclick=()=>{night=!night;TH=night?THEMES.night:THEMES.paper;
-  document.documentElement.dataset.sky=night?'night':'';$('theme').textContent=night?'Paper':'Night sky';buildLegend();};
+  document.documentElement.dataset.sky=night?'night':'';$('theme').innerHTML=night?'Paper':'Night<span class="lg"> sky</span>';buildLegend();fitSearch();};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();$('play').click();}});
 
 /* zoom ladder (largest at the top) and special views; scales shown in scientific notation */
@@ -2613,7 +2613,9 @@ function layoutBottom(tiny){const V=cv.parentElement, vw=V.clientWidth, vh=V.cli
 let SW_GAP=8, SW_COLS=1, CAP_MAX=0;
 function capTall(w){if(!CAP_MAX)CAP_MAX=Math.max(...TOUR.map(x=>x.cap.replace(/<[^>]*>/g,'').length)); return Math.ceil(CAP_MAX*6.6/(w-24))*18.3+72;}   // height of the longest tour caption at this width
 function headBottom(x){return Math.max(...['header h1','.hbtns'].map(q=>document.querySelector(q).getBoundingClientRect()).filter(b=>b.left<x).map(b=>b.bottom));}   // lowest edge of the title and menu, counting only what starts left of x
-function measureUI(){const c=cv.getBoundingClientRect(); layoutBottom();
+function fitSearch(){const q=$('q'),k=getComputedStyle(q),c=fitSearch.c||(fitSearch.c=document.createElement('canvas').getContext('2d')); c.font=k.fontWeight+' '+k.fontSize+' Figtree,system-ui,sans-serif';   // the longest hint that fits the box
+  const room=q.clientWidth-2*parseFloat(k.paddingLeft), T=['Find a planet, moon, galaxy…','Planet, moon, galaxy…','Find a planet…']; q.placeholder=T.find(t=>c.measureText(t).width<=room+1)||T[2];}
+function measureUI(){const c=cv.getBoundingClientRect(); layoutBottom(); fitSearch();
   {const o=$('trajSw'),j=$('expSw'),l=$('layBtn'),cc=$('ccBtn'),fb=$('sndSw'),tb=$('tourBtn'), st=o.offsetHeight+SW_GAP, x=o.offsetLeft, y=o.offsetTop, x2=SW_COLS>1?x+Math.max(l.offsetWidth,o.offsetWidth,j.offsetWidth)+8:x, y2=SW_COLS>1?y:y-3*st;
    const at=(e,X,Y)=>Object.assign(e.style,{left:X+'px',top:Y+'px',right:'auto',bottom:'auto'});   // from the top: Tour, Sound, Transcript, Layers, Expansion, Orbit
    if(SW_COLS===3){const cw=(o.offsetParent.clientWidth-2*x)/3; [[tb,fb,cc],[l,j,o]].forEach((row,k)=>row.forEach((e,n)=>{if(e!==o)at(e,x+n*cw,y-(1-k)*st); else {e.style.left=(x+2*cw)+'px';}}));}
