@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Our Observable Universe</title>
+<title>Our Solar System in the Galaxy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet">
@@ -263,7 +263,7 @@ body.narrowUI #rungs{flex-wrap:wrap;justify-content:center;overflow:visible;row-
 <div id="ageView" hidden></div>
 <header>
   <div class="titles">
-    <h1>Our Observable Universe</h1>
+    <h1>Our Solar System in the Galaxy</h1>
     <p class="intro">The Sun carries the planets on a long journey around the centre of the Milky Way. Each line is the path a body has travelled. Click any object for its story.</p>
   </div>
   <div class="hbtns"><button id="moreBtn" aria-expanded="false" aria-controls="moreDrawer">☰ More</button><button id="ageBtn" onclick="openAge()">Age of Aquarius</button><button id="theme" aria-pressed="true">Paper</button></div>
@@ -2053,8 +2053,8 @@ function closeAge(){if(location.hash)history.pushState(null,'',location.pathname
 function ageSync(){const want=location.hash==='#age-of-aquarius'; if(want===!!AGE)return; const v=$('ageView');
   if(want){stopTour(); narrStop(); narrT=0; narrId=null; sndStop(); SND_ID=null; try{sessionStorage.setItem('galaxyMusic',JSON.stringify({on:narrOn}));}catch(e){}
     AGE=document.createElement('iframe'); AGE.title='Are we in the Age of Aquarius?'; AGE.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; AGE.src='age-of-aquarius.html'; AGE.onload=()=>{if(AGE)AGE.contentWindow.focus();};
-    v.append(AGE); v.hidden=false; document.title='Are we in the Age of Aquarius? · Our Observable Universe';}
-  else{let on=narrOn; try{on=AGE.contentWindow.MUSIC().on;}catch(e){} AGE.remove(); AGE=null; v.hidden=true; document.title='Our Observable Universe'; $('ageBtn').focus({preventScroll:true});
+    v.append(AGE); v.hidden=false; document.title='Are we in the Age of Aquarius? · Our Solar System in the Galaxy';}
+  else{let on=narrOn; try{on=AGE.contentWindow.MUSIC().on;}catch(e){} AGE.remove(); AGE=null; v.hidden=true; document.title='Our Solar System in the Galaxy'; $('ageBtn').focus({preventScroll:true});
     if(on!==narrOn)$('sndSw').click(); else if(narrOn&&ACX)sndStart(); else if(showCC)narrTo(NARR_AT||'inner');}}
 for(const k of ['hashchange','popstate'])addEventListener(k,ageSync);
 document.addEventListener('visibilitychange',()=>{if(!ACX)return; if(document.hidden)ACX.suspend(); else if(narrOn)ACX.resume();});

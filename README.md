@@ -1,4 +1,4 @@
-# Our Observable Universe
+# Our Solar System in the Galaxy
 
 An interactive 3D journey from the inner planets out to the observable universe, at true scale, with a narrator, music, real sounds from space and maths questions for Years 7 to 12.
 
