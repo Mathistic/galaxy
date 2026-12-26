@@ -266,7 +266,7 @@ body.narrowUI #rungs{flex-wrap:wrap;justify-content:center;overflow:visible;row-
     <h1>Our Observable Universe</h1>
     <p class="intro">The Sun carries the planets on a long journey around the centre of the Milky Way. Each line is the path a body has travelled. Click any object for its story.</p>
   </div>
-  <div class="hbtns"><button id="moreBtn" aria-expanded="false" aria-controls="moreDrawer">☰ More</button><button id="tourBtn">Play the tour</button><button id="ageBtn" onclick="openAge()">Age of Aquarius</button><button id="theme" aria-pressed="true">Paper</button></div>
+  <div class="hbtns"><button id="moreBtn" aria-expanded="false" aria-controls="moreDrawer">☰ More</button><button id="ageBtn" onclick="openAge()">Age of Aquarius</button><button id="theme" aria-pressed="true">Paper</button></div>
 </header>
 
 <div class="wrap">
@@ -276,6 +276,7 @@ body.narrowUI #rungs{flex-wrap:wrap;justify-content:center;overflow:visible;row-
       <div class="search" role="search"><input id="q" type="search" placeholder="Find a planet, star, galaxy…" aria-label="Find an object" autocomplete="off" spellcheck="false"><div class="results" id="results" role="listbox" hidden></div></div>
       <button class="orbsw" id="trajSw" role="switch" aria-checked="false"><span class="knob"></span>Orbit</button>
       <button class="orbsw" id="layBtn" aria-expanded="false" aria-controls="layPop"><span class="lic">☰</span>Layers</button>
+      <button class="orbsw" id="tourBtn" role="switch" aria-checked="false"><span class="knob"></span>Tour</button>
       <button class="orbsw" id="sndSw" role="switch" aria-checked="true"><span class="knob"></span>Sound</button>
       <button class="orbsw" id="ccBtn" role="switch" aria-checked="true" aria-label="Transcript" title="Show what the narrator says, at the bottom"><span class="knob"></span>Transcript</button>
       <div class="sndcr" id="sndCr" hidden></div>
@@ -1914,7 +1915,7 @@ function updateLadder(){
   let best=null,bd=1e9;
   for(const [p,b] of RUNG_EL){const d=Math.abs(Math.log10(p.width)-Math.log10(across));if(d<bd){bd=d;best=b;}}
   for(const [,b] of RUNG_EL)b.setAttribute('aria-pressed',b===best&&bd<0.6?'true':'false');
-  {const nid=best&&bd<0.6?RUNG_EL.find(x=>x[1]===best)[0].id:null; if(nid&&nid!==NARR_AT){NARR_AT=nid;narrTo(nid);}}   // narration follows the view
+  {const nid=best&&bd<0.6?RUNG_EL.find(x=>x[1]===best)[0].id:null; if(HUSH===1){HUSH=2; NARR_AT=nid; if(nid&&narrOn&&nid!==SND_ID)sndTo(nid);} else if(nid&&nid!==NARR_AT){HUSH=0;NARR_AT=nid;narrTo(nid);}}   // narration follows the view
   if(best!==lastRung){if(best&&bd<0.6&&lastRung!==null)showViewTitle(best);lastRung=best;const R=$('rungs');if(R.scrollWidth>R.clientWidth)R.scrollLeft=best.offsetLeft-R.clientWidth/2+best.offsetWidth/2;}
 }
 let lastRung=null, vtT=0;
@@ -1956,6 +1957,7 @@ const NARR={
   "Sunlight takes about eight minutes and twenty seconds to reach Earth.",
   "Earth races round the Sun at about thirty kilometres per second, and the Sun carries us all round the galaxy at about 240.",
   "Now zoom out, step by step, and feel how far away everything else is."]};
+let HUSH=0;   // the person stopped the tour: stay quiet (music only) until they go to another view. 1 = just stopped, 2 = waiting
 let NARR_AT=null, narrOn=true,   // Sound starts on (13 Dec 2026); audio begins at the first tap or key, as browsers require
     narrId=null, narrGen=0, narrT=0, NARR_VOICE=null; const NARR_I={};
 function narrPickVoice(){const V=(window.speechSynthesis&&speechSynthesis.getVoices())||[]; if(!V.length)return;
@@ -1983,25 +1985,29 @@ function narrTo(id){if(narrOn&&id!==SND_ID)sndTo(id); if(tour){narrId=id; narrGe
   if(id===narrId&&narrOn&&narrT)return; narrId=id; if(!narrOn&&!showCC)return; narrStop(); if(!NARR[id])return;
   if((NARR_I[id]||0)>=NARR[id].length)NARR_I[id]=0;   // heard it all: start again
   const g=narrGen; narrT=setTimeout(()=>narrNext(g),1600);}   // wait until the view settles
-function narrNext(g){if(g!==narrGen)return; const voiced=narrOn&&!!ACX; if(!voiced&&!showCC)return; if(tour){narrHide();return;} const L=NARR[narrId], i=NARR_I[narrId]||0;
+function narrNext(g){if(g!==narrGen)return; const voiced=narrOn&&!!ACX&&!HUSH; if(!voiced&&!showCC)return; if(tour){narrHide();return;} const L=NARR[narrId], i=NARR_I[narrId]||0;
   if(!L||i>=L.length){narrHide();narrT=0;return;} NARR_I[narrId]=i+1; const txt=L[i], n=$('narr'); n.textContent=txt; n.dataset.on='1'; n.style.display=showCC?'block':'none';
   let done=false; const next=()=>{if(done)return; done=true; sndDuck(false); if(g!==narrGen)return; narrT=setTimeout(()=>{narrHide(); narrT=setTimeout(()=>narrNext(g),2500);},900);};
   if(!voiced){narrT=setTimeout(next,txt.length*60+2500);return;}   // no voice: give time to read, then the next line
   const safety=setTimeout(next,txt.length*110+4000);   // if the voice never reports the end
   sndDuck(true); sayLine(VFILE[narrId]+'-'+(i+1),txt,()=>{clearTimeout(safety);next();});}
 function setCC(v){showCC=v; $('ccBtn').setAttribute('aria-checked',v); try{localStorage.setItem('galaxyCC',v?'1':'0');}catch(e){} const n=$('narr');
-  if(n.dataset.on)n.style.display=v?'block':'none'; if(!(narrOn&&ACX)){if(v){narrId=null;narrTo(NARR_AT||'inner');}else{narrStop();narrT=0;}}}   // with no voice, Transcript runs the lines as text
+  if(tour&&tour.i>=0){showCaption(tour.i);return;}   // in the tour, Transcript shows or hides the words of the step
+  if(n.dataset.on)n.style.display=v?'block':'none';
+  if(narrOn&&ACX&&v&&!n.dataset.on&&!narrT){HUSH=2;narrId=null;narrTo(NARR_AT||'inner');clearTimeout(narrT);const g=narrGen;narrT=setTimeout(()=>narrNext(g),0);return;}   // nobody is speaking: show this view's lines to read, without the voice
+  if(!v&&HUSH){narrStop();narrT=0;return;}
+  if(!(narrOn&&ACX)){if(v){narrId=null;narrTo(NARR_AT||'inner');}else{narrStop();narrT=0;}}}   // with no voice, Transcript runs the lines as text
 $('ccBtn').onclick=()=>setCC(!showCC); $('ccBtn').setAttribute('aria-checked',showCC);   // panel first shows once the view is known
 $('sndSw').onclick=()=>{narrOn=!narrOn; $('sndSw').setAttribute('aria-checked',narrOn); if(!narrOn){narrStop();narrT=0;sndStop();SND_ID=null;TOUR_GEN++;TOUR_TALK=false;if(tour&&tour.i>=0)showCaption(tour.i);if(showCC){narrId=null;narrTo(NARR_AT||'inner');}return;}
   sndStart();};
-function sndStart(){try{if(!ACX)ACX=new (window.AudioContext||window.webkitAudioContext)(); ACX.resume();}catch(e){}   // must start from a tap
+function sndStart(){HUSH=0; try{if(!ACX)ACX=new (window.AudioContext||window.webkitAudioContext)(); ACX.resume();}catch(e){}   // must start from a tap
   const id=narrId||NARR_AT||'inner'; narrId=null; SND_ID=null; narrTo(id); if(tour&&tour.i>=0){showCaption(tour.i);tourSay(tour.i);}}
 /* first tap or key anywhere starts the sound (unless that tap is on the Sound switch, which then just turns it off) */
 {const go=e=>{for(const k of ['pointerdown','keydown'])removeEventListener(k,go,true); if(ACX)return;
    if(e.target&&e.target.closest&&e.target.closest('#sndSw')){try{ACX=new (window.AudioContext||window.webkitAudioContext)();}catch(x){} return;}
    if(!narrOn)return; try{ACX=new (window.AudioContext||window.webkitAudioContext)(); ACX.resume();}catch(x){}   // audio unlocked inside the tap itself
    setTimeout(()=>{if(AGE)return; const id=narrId||NARR_AT||'inner'; narrId=null; SND_ID=null;
-     if(tour){narrId=id; sndTo(id); if(tour.i>=0&&!TOUR_TALK)tourSay(tour.i);} else narrTo(id);},0);};   // during the tour: music only, the tour has its own voice   // the rest after the tap, so a tap on Next or Stop still works
+     if(tour){narrId=id; sndTo(id); if(tour.i>=0&&!TOUR_TALK)tourSay(tour.i);} else if(HUSH)sndTo(id); else narrTo(id);},0);};   // during the tour: music only, the tour has its own voice   // the rest after the tap, so a tap on Next or Stop still works
  for(const k of ['pointerdown','keydown'])addEventListener(k,go,true);}
 /* Soundtrack: the Orbit music (added 26 Dec 2026) takes turns with real space sounds, one set per zoom-ladder view, crossfaded as the view changes and turned down while
    the narration speaks. All cleared for use with credit (NASA media guidelines; Chandra claims no copyright; GWOSC data CC BY 4.0).
@@ -2577,21 +2583,23 @@ function layoutBottom(){const V=cv.parentElement, vw=V.clientWidth, vh=V.clientH
   sc.style.bottom=px(above); sc.style.left=px(G);
   z.style.bottom=px(beside?G+tbH+12+10:above); z.style.right=px(narrow?G:12);
   o.style.bottom=px(above+sc.offsetHeight+14); o.style.top='auto'; o.style.left=px(narrow?G:20);
-  const sw=Math.max(...['sndSw','ccBtn','layBtn','expSw','trajSw'].map(id=>$(id).offsetWidth))+20+G;   // keep wide-screen captions clear of the switches on the left
+  SW_GAP=narrow?3:8; SW_TWO=!narrow&&o.offsetTop-5*(o.offsetHeight+SW_GAP)<document.querySelector('.search').getBoundingClientRect().bottom-V.getBoundingClientRect().top+4;   // low screens: two columns of switches
+  const wd=a=>Math.max(...a.map(id=>$(id).offsetWidth)), w1=wd(['layBtn','expSw','trajSw']), w2=wd(['tourBtn','sndSw','ccBtn']), sw=(SW_TWO?w1+8+w2:Math.max(w1,w2))+20+G;   // keep wide-screen captions clear of the switches on the left
   const aL=narrow?G:sw, aR=narrow?vw-G:beside?vw-tbW-12-G:vw-G-52, cw=Math.min(540,aR-aL), cl=(aL+aR)/2;
   const sb=document.querySelector('.search').getBoundingClientRect(), vt=V.getBoundingClientRect().top;
   for(const cap of [$('caption'),$('narr')])Object.assign(cap.style,narrow
     ?{width:px(vw-2*G),left:px(vw/2),transform:'translateX(-50%)',bottom:'auto',top:px(sb.bottom-vt+8)}   // phones: captions at the top, so the controls below stay free
     :{width:px(cw),left:px(cl),transform:'translateX(-50%)',top:'auto',bottom:px(above+4)});
 }
+let SW_GAP=8, SW_TWO=false;
 function measureUI(){const c=cv.getBoundingClientRect(); layoutBottom();
-  {const o=$('trajSw'),j=$('expSw'); j.style.top=(o.offsetTop-o.offsetHeight-8)+'px'; j.style.left=o.offsetLeft+'px'; j.style.right='auto'; j.style.bottom='auto';
-   const lt=o.offsetTop-2*(o.offsetHeight+8), l=$('layBtn'); l.style.top=lt+'px'; l.style.left=o.offsetLeft+'px'; l.style.right='auto'; l.style.bottom='auto';   // from the top: Sound, Captions, Layers, Expansion, Orbit, Expansion, Orbit
-   const st=o.offsetHeight+8, cc=$('ccBtn'); Object.assign(cc.style,{top:(lt-st)+'px',left:o.offsetLeft+'px',right:'auto',bottom:'auto'});   // Captions just under Sound
-   const fb=$('sndSw'); fb.style.top=(lt-2*st)+'px'; const sc=$('sndCr'); sc.style.left=(o.offsetLeft+Math.max(fb.offsetWidth,cc.offsetWidth)+10)+'px'; sc.style.top=(lt-2*st)+'px'; const ei=$('expInfo'); ei.style.left=o.offsetLeft+'px'; ei.style.top=(lt-3*st+6)+'px'; fb.style.left=o.offsetLeft+'px'; fb.style.right='auto'; fb.style.bottom='auto';   // expansion line sits above the Sound switch   // credit sits clear of the wider Transcript switch
+  {const o=$('trajSw'),j=$('expSw'),l=$('layBtn'),cc=$('ccBtn'),fb=$('sndSw'),tb=$('tourBtn'), st=o.offsetHeight+SW_GAP, x=o.offsetLeft, y=o.offsetTop, x2=SW_TWO?x+Math.max(l.offsetWidth,o.offsetWidth,j.offsetWidth)+8:x, y2=SW_TWO?y:y-3*st;
+   const at=(e,X,Y)=>Object.assign(e.style,{left:X+'px',top:Y+'px',right:'auto',bottom:'auto'});   // from the top: Tour, Sound, Transcript, Layers, Expansion, Orbit
+   at(j,x,y-st); at(l,x,y-2*st); at(cc,x2,y2); at(fb,x2,y2-st); at(tb,x2,y2-2*st);
+   const sc=$('sndCr'); sc.style.left=(x2+Math.max(fb.offsetWidth,cc.offsetWidth)+10)+'px'; sc.style.top=(y2-st)+'px'; const ei=$('expInfo'); ei.style.left=x+'px'; ei.style.top=(y2-3*st+6)+'px';   // the sound credit sits beside Sound, the expansion line above Tour
    const pp=$('layPop'); pp.style.left=(o.offsetLeft+Math.max(l.offsetWidth,o.offsetWidth,j.offsetWidth)+10)+'px'; const pb=Math.max(8,l.offsetParent.clientHeight-o.offsetTop-o.offsetHeight); pp.style.bottom=pb+'px'; pp.style.maxHeight=Math.max(160,l.offsetParent.clientHeight-pb-60)+'px';
 }
-  UI_BOXES=['.timebar','.search','.ladder','#trajSw','#expSw','#layBtn','#sndSw','#ccBtn','header h1','.hbtns'].map(q=>{const r=document.querySelector(q).getBoundingClientRect();return [r.left-c.left-4,r.top-c.top-4,r.width+8,r.height+8];});}
+  UI_BOXES=['.timebar','.search','.ladder','#trajSw','#expSw','#layBtn','#tourBtn','#sndSw','#ccBtn','header h1','.hbtns'].map(q=>{const r=document.querySelector(q).getBoundingClientRect();return [r.left-c.left-4,r.top-c.top-4,r.width+8,r.height+8];});}
 
 /* ---------- guided tour: planets round the Sun, then the Sun round the galactic centre ---------- */
 const ECL_POLE=[ECL2GAL[0][2],ECL2GAL[1][2],ECL2GAL[2][2]];                       // north pole of the planets' plane
@@ -2619,20 +2627,20 @@ const TOUR=[
 let tour=null;
 function showCaption(i){const c=$('caption');
   if(i<0){c.style.display='none';return;}
-  c.innerHTML=`<small>Tour ${i+1} of ${TOUR.length}</small>${TOUR[i].cap}<div class="capbtns">${narrOn?'':'<button id="capSnd">Sound on</button>'}<button id="capStop">Stop the tour</button><button id="capNext">${i+1<TOUR.length?'Next':'Finish'}</button></div>`;
+  c.innerHTML=`<small>Tour ${i+1} of ${TOUR.length}</small>${showCC?TOUR[i].cap:''}<div class="capbtns">${narrOn?'':'<button id="capSnd">Sound on</button>'}<button id="capStop">Stop the tour</button><button id="capNext">${i+1<TOUR.length?'Next':'Finish'}</button></div>`;
   c.style.display='block'; $('capNext').onclick=()=>nextStep(); $('capStop').onclick=()=>stopTour(); if($('capSnd'))$('capSnd').onclick=()=>$('sndSw').click();}
 /* the tour speaks each caption when Sound is on, and waits for the voice before moving on (13 Dec 2026) */
 let TOUR_TALK=false, TOUR_GEN=0;
 function tourSay(i){if(!narrOn||!tour||!ACX)return; const g=++TOUR_GEN; TOUR_TALK=true; sndDuck(true);
   const end=()=>{if(g!==TOUR_GEN)return; TOUR_TALK=false; sndDuck(false);}; setTimeout(end,TOUR[i].cap.length*110+5000); sayLine('tour-'+(i+1),TOUR[i].cap,end);}
-function startTour(instant){
+function startTour(instant){HUSH=0;
   t=0;travelled=0;clearTrails();squash=1;$('squash').value='1';EZ=1;$('exag').checked=false;
   if(!playing)$('play').click();
   TRAJ_BEFORE=showTraj; EXP_BEFORE=showExp;   // the tour shows every trail; afterwards the switch goes back as it was
-  tour={i:-1,left:0,instant};$('tourBtn').textContent='Stop the tour';nextStep();
+  tour={i:-1,left:0,instant};$('tourBtn').setAttribute('aria-checked',true);nextStep();
 }
 function nextStep(){
-  const i=++tour.i; if(i>=TOUR.length){stopTour();return;}
+  const i=++tour.i; if(i>=TOUR.length){stopTour(true);return;}
   const s=TOUR[i], goal={ls:Math.log10(Math.max(Math.min(W,H),300)/s.width),yaw:s.yaw*DEG,pitch:s.pitch*DEG,roll:(s.roll||0)*DEG,m:s.m};
   if(i===0&&tour.instant)setCamNow(goal); else {goTo(goal,(s.tw||2000)*1.8); if(tween)tween.soft=true;}   // tour moves: slower and gentler
   setSpeed(s.speed); (s.helio?$('trSun'):$('trGal')).click();
@@ -2642,7 +2650,7 @@ function nextStep(){
 }
 let TRAJ_BEFORE=false, EXP_BEFORE=false;
 function setTraj(v){showTraj=v;$('trajSw').setAttribute('aria-checked',v);}
-function stopTour(){if(!tour)return;tour=null;TOUR_GEN++;TOUR_TALK=false;voiceStop();if(typeof sndDuck==='function')sndDuck(false);setTraj(TRAJ_BEFORE);if(showExp!==EXP_BEFORE)$('expSw').click();showCaption(-1);$('tourBtn').textContent='Play the tour';if(narrOn){narrId=null;narrTo(NARR_AT||'obs');}}   // after the tour, the view guide carries on
+function stopTour(ended){if(!tour)return;tour=null;TOUR_GEN++;TOUR_TALK=false;voiceStop();if(typeof sndDuck==='function')sndDuck(false);setTraj(TRAJ_BEFORE);if(showExp!==EXP_BEFORE)$('expSw').click();showCaption(-1);$('tourBtn').setAttribute('aria-checked',false);if(!ended){HUSH=1;tween=null;narrStop();narrT=0;return;} if(narrOn){narrId=null;narrTo(NARR_AT||'obs');}}   // after the tour, the view guide carries on
 $('tourBtn').onclick=()=>{if(tour)stopTour();else startTour(false);};
 
 /* ---------- visual effects: anti-aliasing (FXAA), depth of field, glow, light rays ---------- */
