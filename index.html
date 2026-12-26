@@ -20,7 +20,7 @@ header .titles{flex:1;min-width:240px}
 h1{margin:0;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);font-size:clamp(19px,2.6vw,28px);padding-bottom:6px;border-bottom:1px solid var(--rule)}
 .intro{margin:8px 0 0;color:var(--mauve);max-width:72ch}
 .wrap{max-width:1440px;margin:0 auto;padding:0 24px 28px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px}
-.stage{height:calc(100vh - 150px);min-height:500px;background:var(--stage);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--rule)}
+.stage{height:calc(100vh - 150px);min-height:340px;background:var(--stage);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--rule)}
 .view{position:relative;flex:1;min-height:0;touch-action:none;user-select:none}
 #sky{position:absolute;inset:0;width:100%;height:100%;cursor:grab;display:block}
 #sky:active{cursor:grabbing}
@@ -231,7 +231,21 @@ body.more .laypop{display:none}
 .mc .go{font-size:12px;padding:4px 10px;margin-top:2px}
 @media (max-width:520px){.vtitle{white-space:normal;letter-spacing:.18em}}
 #ageView{position:fixed;inset:0;z-index:60;background:#070B12}#ageView[hidden]{display:none}#ageView iframe{display:block;width:100%;height:100%;border:0}
-@media (max-width:520px){#ageBtn{display:none}header{padding:10px 12px}.search{left:12px;top:110px}.ladder{left:12px;transform:none;max-width:calc(100% - 70px)}.orbsw{left:12px}}
+/* small windows (body.tiny, set by layoutBottom when the usual layout would not fit): short view names, slim switches in rows, zoom buttons side by side */
+.rung .sn{display:none}body.tiny .rung .ln{display:none}body.tiny .rung .sn{display:inline}
+body.tiny .orbsw{font-size:12px;gap:5px;padding:5px 8px 5px 6px}body.tiny .orbsw .knob{width:26px;height:15px}body.tiny .orbsw .knob::after{width:9px;height:9px}body.tiny .orbsw[aria-checked="true"] .knob::after{left:13px}
+body.tiny #rungs>.rung{padding:4px 6px 6px;letter-spacing:.06em}body.tiny.narrowUI #rungs{display:grid;grid-template-columns:repeat(3,1fr)}body.tiny.narrowUI #rungs>.rung{justify-content:center;width:100%;text-align:center}
+body.tiny.narrowUI .zoom{flex-direction:row-reverse}body.tiny .zoom button{width:34px;height:34px}
+body.tiny.narrowUI .timebar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}body.tiny.narrowUI .timebar .when,body.tiny.narrowUI .timebar .tbtns{grid-column:1/-1}body.tiny.narrowUI .timebar .crlink{order:9;align-self:center}
+body.tiny.narrowUI header{padding:8px 10px;gap:6px}body.tiny.narrowUI header h1{letter-spacing:.14em;white-space:nowrap}body.tiny.narrowUI .hbtns button{padding:5px 9px}
+@media (min-width:760px){.stage{min-height:360px}}@media (max-width:335px){body.tiny .orbsw{font-size:11px;gap:4px;padding:5px 6px 5px 5px}body.tiny .orbsw .knob{width:22px}body.tiny .orbsw[aria-checked="true"] .knob::after{left:9px}}
+body.tiny:not(.narrowUI) #caption,body.tiny:not(.narrowUI) #narr{font-size:13.5px;line-height:1.35;padding:8px 12px}body.tiny:not(.narrowUI) .timebar{gap:5px;padding:8px 10px}
+/* search sits in the top menu, beside Age of Aquarius (26 Dec 2026) */
+header .search{position:relative;left:auto;right:auto;top:auto;width:170px;flex:none}header .search .results{position:absolute;top:100%;left:auto;right:0;width:min(300px,calc(100vw - 24px))}
+@media (max-width:800px){header .hbtns{position:relative}header .search{position:static}header .search .results{left:0;right:auto;top:calc(100% + 2px);width:min(300px,100%)}}
+header .hbtns{flex-wrap:nowrap}header .hbtns>button{white-space:nowrap}header .search input{height:100%;padding:7px 14px}
+@media (max-width:520px){header .hbtns{width:100%}header .search{flex:1;width:auto;min-width:0}}
+@media (max-width:520px){#ageBtn{display:none}header{padding:10px 12px}.ladder{left:12px;transform:none;max-width:calc(100% - 70px)}.orbsw{left:12px}}
 .story figure.ph{margin:8px 0 10px}.story figure.ph img{width:100%;border-radius:8px;display:block}.story figure.ph figcaption{font-size:11px;opacity:.75;margin:4px 0 6px;line-height:1.35}.story .vfe{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 #narr{pointer-events:none}
 .crlink{order:9;margin-left:auto;background:none;border:0;padding:4px 6px;font-size:12px;color:var(--mauve);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -266,14 +280,13 @@ body.narrowUI #rungs{flex-wrap:wrap;justify-content:center;overflow:visible;row-
     <h1>Our Solar System in the Galaxy</h1>
     <p class="intro">The Sun carries the planets on a long journey around the centre of the Milky Way. Each line is the path a body has travelled. Click any object for its story.</p>
   </div>
-  <div class="hbtns"><button id="moreBtn" aria-expanded="false" aria-controls="moreDrawer">☰ More</button><button id="ageBtn" onclick="openAge()">Age of Aquarius</button><button id="theme" aria-pressed="true">Paper</button></div>
+  <div class="hbtns"><button id="moreBtn" aria-expanded="false" aria-controls="moreDrawer">☰ More</button><div class="search" role="search"><input id="q" type="search" placeholder="Find a planet" aria-label="Find a planet, star or galaxy" title="Also finds stars, moons and galaxies" autocomplete="off" spellcheck="false"><div class="results" id="results" role="listbox" hidden></div></div><button id="ageBtn" onclick="openAge()">Age of Aquarius</button><button id="theme" aria-pressed="true">Paper</button></div>
 </header>
 
 <div class="wrap">
   <div class="stage" id="stage">
     <div class="view">
       <canvas id="sky" aria-label="Simulation of the Sun and planets moving through the Milky Way"></canvas>
-      <div class="search" role="search"><input id="q" type="search" placeholder="Find a planet, star, galaxy…" aria-label="Find an object" autocomplete="off" spellcheck="false"><div class="results" id="results" role="listbox" hidden></div></div>
       <button class="orbsw" id="trajSw" role="switch" aria-checked="false"><span class="knob"></span>Orbit</button>
       <button class="orbsw" id="layBtn" aria-expanded="false" aria-controls="layPop"><span class="lic">☰</span>Layers</button>
       <button class="orbsw" id="tourBtn" role="switch" aria-checked="false"><span class="knob"></span>Tour</button>
@@ -1900,7 +1913,7 @@ const RUNG_EL=[];
 for(const [id,label] of RUNGS){
   const p=PRESETS.find(q=>q.id===id), b=document.createElement('button');
   b.className='rung'; b.setAttribute('aria-pressed','false');
-  b.innerHTML=`<i></i><span>${label}</span><small></small>`;
+  b.innerHTML=`<i></i><span class="ln">${label}</span><span class="sn">${{obs:'Universe',nearby:'Nearby',hood:'Neighbours',inner:'Planets'}[id]||label}</span><small></small>`;
   b.dataset.tex='10^{'+Math.floor(Math.log10(p.width/AU_LY))+'}\\,\\text{ly}';
   b.title=label+': about '+fmtFar(p.width)+' across';
   b.onclick=()=>{stopTour();applyPreset(p);};
@@ -2566,13 +2579,13 @@ let UI_BOXES=[];
    wide (760 px and more): time panel in the bottom-right corner; view bar centred in the space to its left; pan slider and
      scale bar just above the view bar; zoom buttons above the time panel; switches on the left above the scale bar.
    narrow (phones, under 760 px): time panel full width along the bottom; view bar full width above it; everything else above that. */
-function layoutBottom(){const V=cv.parentElement, vw=V.clientWidth, vh=V.clientHeight, narrow=vw<760, G=narrow?8:14;
+function layoutBottom(tiny){const V=cv.parentElement, vw=V.clientWidth, vh=V.clientHeight, narrow=vw<760, G=narrow?8:14;
   const tb=document.querySelector('.timebar'), lad=document.querySelector('.ladder'), z=document.querySelector('.zoom'),
         sc=document.querySelector('.hud.scale'), ph=$('panH'), o=$('trajSw'), px=v=>v+'px';
-  document.body.classList.toggle('narrowUI',narrow);
+  tiny=tiny===true||(!narrow&&vh<540); document.body.classList.toggle('narrowUI',narrow); document.body.classList.toggle('tiny',tiny);
   Object.assign(tb.style,narrow?{left:px(G),right:px(G),width:'auto',bottom:px(G)}:{left:'auto',right:px(12),width:'',bottom:px(12)});
   const tbH=tb.offsetHeight, tbW=tb.offsetWidth;
-  let ladB, ladL, ladW; const room=vw-tbW-12-2*G, need=Math.max($('rungs').scrollWidth+20,560), beside=!narrow&&room>=Math.min(need,640);
+  let ladB, ladL, ladW; const room=vw-tbW-12-2*G, need=Math.max($('rungs').scrollWidth+20,tiny?400:560), beside=!narrow&&room>=(tiny?400:Math.min(need,640));
   if(!beside){ladB=(narrow?G:12)+tbH+G; ladL=G; ladW=vw-2*G;}      // tablets and phones: the view bar gets its own full-width row above the time panel
   else{ladW=Math.min(room,need); ladL=G+(room-ladW)/2; ladB=G;}
   Object.assign(lad.style,{left:px(ladL),right:'auto',width:px(ladW),maxWidth:'none',bottom:px(ladB),top:'auto',transform:'none'});
@@ -2583,21 +2596,30 @@ function layoutBottom(){const V=cv.parentElement, vw=V.clientWidth, vh=V.clientH
   sc.style.bottom=px(above); sc.style.left=px(G);
   z.style.bottom=px(beside?G+tbH+12+10:above); z.style.right=px(narrow?G:12);
   o.style.bottom=px(above+sc.offsetHeight+14); o.style.top='auto'; o.style.left=px(narrow?G:20);
-  SW_GAP=narrow?3:8; SW_TWO=!narrow&&o.offsetTop-5*(o.offsetHeight+SW_GAP)<document.querySelector('.search').getBoundingClientRect().bottom-V.getBoundingClientRect().top+4;   // low screens: two columns of switches
-  const wd=a=>Math.max(...a.map(id=>$(id).offsetWidth)), w1=wd(['layBtn','expSw','trajSw']), w2=wd(['tourBtn','sndSw','ccBtn']), sw=(SW_TWO?w1+8+w2:Math.max(w1,w2))+20+G;   // keep wide-screen captions clear of the switches on the left
+  /* switches: one column if it fits under the title (and, on phones, under the captions); else two; else the tiny layout with rows of three across */
+  const vt=V.getBoundingClientRect().top, wd=a=>Math.max(...a.map(id=>$(id).offsetWidth)), top=headBottom(narrow?1e4:280)-vt+4+(narrow?capTall(vw-2*G):0);
+  SW_GAP=tiny?4:narrow?3:8; const step=o.offsetHeight+SW_GAP;
+  SW_COLS=o.offsetTop-5*step>=top?1:o.offsetTop-2*step>=top?2:narrow?3:2;
+  if(narrow&&!tiny&&SW_COLS===3)return layoutBottom(true);
+  if(narrow&&tiny){SW_COLS=3; const all=wd(['tourBtn','sndSw','ccBtn','layBtn','expSw','trajSw']); if(all*3+18>vw)SW_COLS=2;   // switches sit just above the view names, then the scale bar and zoom buttons
+    o.style.bottom=px(ladTop+6); const up=ladTop+6+(SW_COLS===3?2:3)*step+6; sc.style.bottom=px(up); z.style.bottom=px(up);}
+  const w1=wd(['layBtn','expSw','trajSw']), w2=wd(['tourBtn','sndSw','ccBtn']), sw=(SW_COLS>1?w1+8+w2:Math.max(w1,w2))+20+G;   // keep wide-screen captions clear of the switches on the left
   const aL=narrow?G:sw, aR=narrow?vw-G:beside?vw-tbW-12-G:vw-G-52, cw=Math.min(540,aR-aL), cl=(aL+aR)/2;
-  const sb=document.querySelector('.search').getBoundingClientRect(), vt=V.getBoundingClientRect().top;
+  const sb={bottom:headBottom(1e4)};
   for(const cap of [$('caption'),$('narr')])Object.assign(cap.style,narrow
     ?{width:px(vw-2*G),left:px(vw/2),transform:'translateX(-50%)',bottom:'auto',top:px(sb.bottom-vt+8)}   // phones: captions at the top, so the controls below stay free
     :{width:px(cw),left:px(cl),transform:'translateX(-50%)',top:'auto',bottom:px(above+4)});
 }
-let SW_GAP=8, SW_TWO=false;
+let SW_GAP=8, SW_COLS=1, CAP_MAX=0;
+function capTall(w){if(!CAP_MAX)CAP_MAX=Math.max(...TOUR.map(x=>x.cap.replace(/<[^>]*>/g,'').length)); return Math.ceil(CAP_MAX*6.6/(w-24))*18.3+72;}   // height of the longest tour caption at this width
+function headBottom(x){return Math.max(...['header h1','.hbtns'].map(q=>document.querySelector(q).getBoundingClientRect()).filter(b=>b.left<x).map(b=>b.bottom));}   // lowest edge of the title and menu, counting only what starts left of x
 function measureUI(){const c=cv.getBoundingClientRect(); layoutBottom();
-  {const o=$('trajSw'),j=$('expSw'),l=$('layBtn'),cc=$('ccBtn'),fb=$('sndSw'),tb=$('tourBtn'), st=o.offsetHeight+SW_GAP, x=o.offsetLeft, y=o.offsetTop, x2=SW_TWO?x+Math.max(l.offsetWidth,o.offsetWidth,j.offsetWidth)+8:x, y2=SW_TWO?y:y-3*st;
+  {const o=$('trajSw'),j=$('expSw'),l=$('layBtn'),cc=$('ccBtn'),fb=$('sndSw'),tb=$('tourBtn'), st=o.offsetHeight+SW_GAP, x=o.offsetLeft, y=o.offsetTop, x2=SW_COLS>1?x+Math.max(l.offsetWidth,o.offsetWidth,j.offsetWidth)+8:x, y2=SW_COLS>1?y:y-3*st;
    const at=(e,X,Y)=>Object.assign(e.style,{left:X+'px',top:Y+'px',right:'auto',bottom:'auto'});   // from the top: Tour, Sound, Transcript, Layers, Expansion, Orbit
-   at(j,x,y-st); at(l,x,y-2*st); at(cc,x2,y2); at(fb,x2,y2-st); at(tb,x2,y2-2*st);
-   const sc=$('sndCr'); sc.style.left=(x2+Math.max(fb.offsetWidth,cc.offsetWidth)+10)+'px'; sc.style.top=(y2-st)+'px'; const ei=$('expInfo'); ei.style.left=x+'px'; ei.style.top=(y2-3*st+6)+'px';   // the sound credit sits beside Sound, the expansion line above Tour
-   const pp=$('layPop'); pp.style.left=(o.offsetLeft+Math.max(l.offsetWidth,o.offsetWidth,j.offsetWidth)+10)+'px'; const pb=Math.max(8,l.offsetParent.clientHeight-o.offsetTop-o.offsetHeight); pp.style.bottom=pb+'px'; pp.style.maxHeight=Math.max(160,l.offsetParent.clientHeight-pb-60)+'px';
+   if(SW_COLS===3){const cw=(o.offsetParent.clientWidth-2*x)/3; [[tb,fb,cc],[l,j,o]].forEach((row,k)=>row.forEach((e,n)=>{if(e!==o)at(e,x+n*cw,y-(1-k)*st); else {e.style.left=(x+2*cw)+'px';}}));}
+   else{at(j,x,y-st); at(l,x,y-2*st); at(cc,x2,y2); at(fb,x2,y2-st); at(tb,x2,y2-2*st);}
+   const sc=$('sndCr'); sc.style.left=(x2+Math.max(fb.offsetWidth,cc.offsetWidth)+10)+'px'; sc.style.top=(y2-st)+'px'; const ei=$('expInfo'); ei.style.left=x+'px'; ei.style.top=(SW_COLS===3?y-2*st+2:y2-3*st+6)+'px';   // the sound credit sits beside Sound, the expansion line above Tour
+   const pp=$('layPop'); pp.style.left=(SW_COLS===3?x:x+Math.max(l.offsetWidth,o.offsetWidth,j.offsetWidth)+10)+'px'; const pb=Math.max(8,l.offsetParent.clientHeight-o.offsetTop-(SW_COLS===3?-st:o.offsetHeight)); pp.style.maxWidth=SW_COLS===3?'calc(100% - 16px)':''; pp.style.bottom=pb+'px'; pp.style.maxHeight=Math.max(160,l.offsetParent.clientHeight-pb-60)+'px';
 }
   UI_BOXES=['.timebar','.search','.ladder','#trajSw','#expSw','#layBtn','#tourBtn','#sndSw','#ccBtn','header h1','.hbtns'].map(q=>{const r=document.querySelector(q).getBoundingClientRect();return [r.left-c.left-4,r.top-c.top-4,r.width+8,r.height+8];});}
 
