@@ -230,7 +230,7 @@ body.more .laypop{display:none}
 .mc .ans{margin:4px 0 0;font-weight:600}
 .mc .go{font-size:12px;padding:4px 10px;margin-top:2px}
 @media (max-width:520px){.vtitle{white-space:normal;letter-spacing:.18em}}
-@media (max-width:520px){header{padding:10px 12px}.search{left:12px;top:110px}.ladder{left:12px;transform:none;max-width:calc(100% - 70px)}.orbsw{left:12px}}
+@media (max-width:520px){#ageBtn{display:none}header{padding:10px 12px}.search{left:12px;top:110px}.ladder{left:12px;transform:none;max-width:calc(100% - 70px)}.orbsw{left:12px}}
 .story figure.ph{margin:8px 0 10px}.story figure.ph img{width:100%;border-radius:8px;display:block}.story figure.ph figcaption{font-size:11px;opacity:.75;margin:4px 0 6px;line-height:1.35}.story .vfe{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 #narr{pointer-events:none}
 .crlink{order:9;margin-left:auto;background:none;border:0;padding:4px 6px;font-size:12px;color:var(--mauve);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -264,7 +264,7 @@ body.narrowUI #rungs{flex-wrap:wrap;justify-content:center;overflow:visible;row-
     <h1>Our Solar System in the Galaxy</h1>
     <p class="intro">The Sun carries the planets on a long journey around the centre of the Milky Way. Each line is the path a body has travelled. Click any object for its story.</p>
   </div>
-  <div class="hbtns"><button id="moreBtn" aria-expanded="false" aria-controls="moreDrawer">☰ More</button><button id="tourBtn">Play the tour</button><button id="theme" aria-pressed="true">Paper</button></div>
+  <div class="hbtns"><button id="moreBtn" aria-expanded="false" aria-controls="moreDrawer">☰ More</button><button id="tourBtn">Play the tour</button><button id="ageBtn" onclick="location.href='age-of-aquarius.html'">Age of Aquarius</button><button id="theme" aria-pressed="true">Paper</button></div>
 </header>
 
 <div class="wrap">
@@ -322,6 +322,10 @@ body.narrowUI #rungs{flex-wrap:wrap;justify-content:center;overflow:visible;row-
     </div>
 
     <div class="panel" id="p-explore" role="tabpanel" aria-labelledby="t-explore">
+      <section>
+        <h2>Stories</h2>
+        <div class="btns"><button onclick="location.href='age-of-aquarius.html'">Are we in the Age of Aquarius?</button></div>
+      </section>
       <section>
         <h2>Centre on</h2>
         <div class="btns"><button id="cSun" aria-pressed="true">Sun</button><button id="cGC" aria-pressed="false">Galactic centre</button></div>
@@ -412,7 +416,7 @@ body.narrowUI #rungs{flex-wrap:wrap;justify-content:center;overflow:visible;row-
     <section id="credits">
       <h2>Credits</h2>
       <h3 class="crh">Music</h3>
-      <p class="crp">“Orbit”, six pieces of original music made in code for this site, one for each view.</p>
+      <p class="crp">“Orbit”, six pieces of original music made in code for this site, one for each view. “Twelve Ages”, on the Age of Aquarius page, was made the same way.</p>
       <h3 class="crh">Sounds</h3>
         <ul class="facts">
         <li>Inner planets: wind on Mars (NASA/JPL-Caltech/LANL/CNES/CNRS/ISAE-Supaero) and Saturn's radio emissions (NASA/JPL/University of Iowa).</li>
@@ -423,14 +427,14 @@ body.narrowUI #rungs{flex-wrap:wrap;justify-content:center;overflow:visible;row-
         <li>Observable universe: GW150914, two black holes merging (LIGO Scientific Collaboration / GWOSC, CC BY 4.0), then Perseus.</li>
       </ul>
       <h3 class="crh">Voice</h3>
-      <p class="crp">Narrator: "David - Documentary" voice, generated with ElevenLabs text-to-speech. The words were written for this page. Where a recording cannot play, your device's own voice reads the line.</p>
+      <p class="crp">Narrator: "David - Documentary" voice, generated with ElevenLabs (elevenlabs.io). The words were written for this page. Where a recording cannot play, your device's own voice reads the line.</p>
       <h3 class="crh">Photos</h3>
-      <p class="crp">Real images from NASA (NASA Image Library), ESA/Hubble and ESO (CC BY 4.0), and NASA's Roman Space Telescope (NASA, STScI, Caltech/IPAC). Each photo card shows its own full credit. Black holes are drawn in the style of the Event Horizon Telescope pictures; galaxy shapes are drawn from catalogue data, not photos.</p>
+      <p class="crp">Real images from NASA, ESA/Hubble and ESO (CC BY 4.0), ESA (Rosetta: CC BY-SA IGO 3.0; Giotto and Herschel: educational use), and NASA's Roman Space Telescope (NASA, STScI, Caltech/IPAC). Each photo card shows its own credit. Some are cropped or made smaller. None of these organisations endorses this site. Black holes are drawn in the style of the Event Horizon Telescope pictures; galaxy shapes are drawn from catalogue data, not photos.</p>
       <h3 class="crh">Data</h3>
       <ul class="facts">
         <li>Planets, moons, dwarf planets and comets: NASA JPL orbital elements, Small-Body Database and Horizons.</li>
         <li>Stars, clusters, nebulae and galaxies: SIMBAD (CDS, Strasbourg), retrieved 3–5 Dec 2026.</li>
-        <li>2,320 stars: Gaia Data Release 3 (ESA/Gaia/DPAC, 2022).</li>
+        <li>2,320 stars: Gaia Data Release 3 (ESA/Gaia/DPAC, 2022), CC BY-NC 3.0 IGO.</li>
         <li>Star colours: Mitchell Charity's star-colour table.</li>
         <li>Milky Way arms, centre and the Sun's orbit: Reid et al. 2019.</li>
         <li>Black holes in the Milky Way: BlackCAT (Corral-Santana et al. 2016) and later papers; in other galaxies: van den Bosch 2016.</li>
@@ -438,7 +442,7 @@ body.narrowUI #rungs{flex-wrap:wrap;justify-content:center;overflow:visible;row-
         <li>Laniakea: Tully, Courtois, Hoffman and Pomarède 2014.</li>
       </ul>
       <h3 class="crh">Type and maths</h3>
-      <p class="crp">Figtree typeface (SIL Open Font License); maths set with KaTeX (MIT licence).</p>
+      <p class="crp">Figtree typeface (SIL Open Font License); maths set with KaTeX (MIT licence). Full licence texts: <a href="licences.txt" target="_blank" rel="noopener" style="color:inherit">licences.txt</a>.</p>
     </section>
     </div>
   </aside>
@@ -1099,92 +1103,92 @@ PHOTOS['Fornax A']={src:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBM
 PHOTOS['Large Magellanic Cloud'].cap="Real photo: the central bar, by NASA's Roman Space Telescope (infrared, colours assigned), 7 Dec 2026. Credit: NASA, STScI, Caltech/IPAC.";
 /* Card photos (12 Dec 2026): real images shown in the cards, loaded from photos/ beside the page. Galaxies: ESA/Hubble, ESO (CC BY 4.0); planets and moons: NASA (public domain). */
 if(!PHOTOS["Andromeda (M31)"])PHOTOS["Andromeda (M31)"]={file:'photos/andromeda-m31.jpg',cap:"Real image from the NASA Image Library: Hubble's High-Definition Panoramic View of the Andromeda Galaxy (GSFC_20171208_Archive_e000833). Credit: NASA.",vfe:true};
-if(!PHOTOS["Triangulum (M33)"])PHOTOS["Triangulum (M33)"]={file:'photos/triangulum-m33.jpg',cap:"Real image from the NASA Image Library: The Triangulum (GSFC_20171208_Archive_e001913). Credit: NASA.",vfe:true};
-if(!PHOTOS["Whirlpool (M51)"])PHOTOS["Whirlpool (M51)"]={file:'photos/whirlpool-m51.jpg',cap:"Real image from the NASA Image Library: Whirlpool Galaxy (PIA04230). Credit: NASA.",vfe:true};
+if(!PHOTOS["Triangulum (M33)"])PHOTOS["Triangulum (M33)"]={file:'photos/triangulum-m33.jpg',cap:"Real image from the NASA Image Library: The Triangulum (GSFC_20171208_Archive_e001913). Credit: NASA/Swift Science Team/Stefan Immler.",vfe:true};
+if(!PHOTOS["Whirlpool (M51)"])PHOTOS["Whirlpool (M51)"]={file:'photos/whirlpool-m51.jpg',cap:"Real image from the NASA Image Library: Whirlpool Galaxy (PIA04230). Credit: NASA and The Hubble Heritage Team (STScI/AURA). Acknowledgement: N. Scoville (Caltech) and T. Rector (NOAO).",vfe:true};
 if(!PHOTOS["Sombrero (M104)"])PHOTOS["Sombrero (M104)"]={file:'photos/sombrero-m104.jpg',cap:"Real photo (Hubble). Credit: ESA/Hubble & NASA, K. Noll (CC BY 4.0 (ESA/Hubble)).",vfe:true};
-if(!PHOTOS["Pinwheel (M101)"])PHOTOS["Pinwheel (M101)"]={file:'photos/pinwheel-m101.jpg',cap:"Real image from the NASA Image Library: Galaxy M101 (PIA04630). Credit: NASA.",vfe:true};
-if(!PHOTOS["Centaurus A"])PHOTOS["Centaurus A"]={file:'photos/centaurus-a.jpg',cap:"Real image from the NASA Image Library: Galaxy Centaurus A (PIA04624). Credit: NASA.",vfe:true};
-if(!PHOTOS["Bode's Galaxy (M81)"])PHOTOS["Bode's Galaxy (M81)"]={file:'photos/bode-s-galaxy-m81.jpg',cap:"Real image from the NASA Image Library: M81 Galaxy is Pretty in Pink (PIA09579). Credit: NASA.",vfe:true};
+if(!PHOTOS["Pinwheel (M101)"])PHOTOS["Pinwheel (M101)"]={file:'photos/pinwheel-m101.jpg',cap:"Real image from the NASA Image Library: Galaxy M101 (PIA04630). Credit: NASA/JPL/Caltech.",vfe:true};
+if(!PHOTOS["Centaurus A"])PHOTOS["Centaurus A"]={file:'photos/centaurus-a.jpg',cap:"Real image from the NASA Image Library: Galaxy Centaurus A (PIA04624). Credit: NASA/JPL/Caltech.",vfe:true};
+if(!PHOTOS["Bode's Galaxy (M81)"])PHOTOS["Bode's Galaxy (M81)"]={file:'photos/bode-s-galaxy-m81.jpg',cap:"Real image from the NASA Image Library: M81 Galaxy is Pretty in Pink (PIA09579). Credit: NASA/JPL-Caltech/ESA/Harvard-Smithsonian CfA.",vfe:true};
 if(!PHOTOS["Cigar Galaxy (M82)"])PHOTOS["Cigar Galaxy (M82)"]={file:'photos/cigar-galaxy-m82.jpg',cap:"Real image from the NASA Image Library: Hubble Monitors Supernova In Nearby Galaxy M82 (GSFC_20171208_Archive_e001206). Credit: NASA.",vfe:true};
-if(!PHOTOS["Southern Pinwheel (M83)"])PHOTOS["Southern Pinwheel (M83)"]={file:'photos/southern-pinwheel-m83.jpg',cap:"Real image from the NASA Image Library: spiral galaxy M83 (GSFC_20171208_Archive_e001262). Credit: NASA.",vfe:true};
+if(!PHOTOS["Southern Pinwheel (M83)"])PHOTOS["Southern Pinwheel (M83)"]={file:'photos/southern-pinwheel-m83.jpg',cap:"Real image from the NASA Image Library: spiral galaxy M83 (GSFC_20171208_Archive_e001262). Credit: NASA, ESA, and the Hubble Heritage Team (STScI/AURA). Acknowledgement: W. Blair (STScI/Johns Hopkins University) and R. O'Connell (University of Virginia).",vfe:true};
 if(!PHOTOS["M106"])PHOTOS["M106"]={file:'photos/m106.jpg',cap:"Real photo (Hubble). Credit: NASA, ESA, the Hubble Heritage Team (STScI/AURA), and R. Gendler (for the Hubble Heritage Team). Acknowledgment: J. GaBany (CC BY 4.0 (ESA/Hubble)).",vfe:true};
 if(!PHOTOS["M77"])PHOTOS["M77"]={file:'photos/m77.jpg',cap:"Real photo (Hubble). Credit: NASA, ESA & A. van der Hoeven (CC BY 4.0 (ESA/Hubble)).",vfe:true};
 if(!PHOTOS["Leo Triplet (M66)"])PHOTOS["Leo Triplet (M66)"]={file:'photos/leo-triplet-m66.jpg',cap:"Real photo (Hubble). Credit: NASA , ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgement: Davide De Martin and Robert Gendler (CC BY 4.0 (ESA/Hubble)).",vfe:true};
 if(!PHOTOS["NGC 1300 (barred spiral)"])PHOTOS["NGC 1300 (barred spiral)"]={file:'photos/ngc-1300-barred-spiral.jpg',cap:"Real photo (Hubble). Credit: NASA , ESA , and The Hubble Heritage Team ( STScI / AURA ) (CC BY 4.0 (ESA/Hubble)).",vfe:true};
 if(!PHOTOS["Antennae (colliding)"])PHOTOS["Antennae (colliding)"]={file:'photos/antennae-colliding.jpg',cap:"Real image from the NASA Image Library: NASA Hubble Sees Sparring Antennae Galaxies (GSFC_20171208_Archive_e001327). Credit: NASA.",vfe:true};
 if(!PHOTOS["NGC 1672"])PHOTOS["NGC 1672"]={file:'photos/ngc-1672.jpg',cap:"Real photo (Hubble). Credit: NASA , ESA (CC BY 4.0 (ESA/Hubble)).",vfe:true};
-if(!PHOTOS["NGC 6744"])PHOTOS["NGC 6744"]={file:'photos/ngc-6744.jpg',cap:"Real image from the NASA Image Library: NGC 6744 -- A Sibling of the Milky Way (PIA13114). Credit: NASA.",vfe:true};
+if(!PHOTOS["NGC 6744"])PHOTOS["NGC 6744"]={file:'photos/ngc-6744.jpg',cap:"Real image from the NASA Image Library: NGC 6744 -- A Sibling of the Milky Way (PIA13114). Credit: NASA/JPL-Caltech/UCLA.",vfe:true};
 if(!PHOTOS["NGC 4449"])PHOTOS["NGC 4449"]={file:'photos/ngc-4449.jpg',cap:"Real photo (Hubble). Credit: NASA , ESA , A. Aloisi (STScI/ESA), and The Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration (CC BY 4.0 (ESA/Hubble)).",vfe:true};
 if(!PHOTOS["NGC 2841"])PHOTOS["NGC 2841"]={file:'photos/ngc-2841.jpg',cap:"Real photo (Hubble). Credit: NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration Acknowledgment: M. Crockett and S. Kaviraj (Oxford University, UK), R. O'Connell (University of Virginia), B. Whitmore (STScI) and the WFC3 Scientific Oversight Committee. (CC BY 4.0 (ESA/Hubble)).",vfe:true};
 if(!PHOTOS["NGC 3256"])PHOTOS["NGC 3256"]={file:'photos/ngc-3256.jpg',cap:"Real photo (Hubble). Credit: ESA/Hubble, NASA (CC BY 4.0 (ESA/Hubble)).",vfe:true};
 if(!PHOTOS["Draco Dwarf"])PHOTOS["Draco Dwarf"]={file:'photos/draco-dwarf.jpg',cap:"Real photo (Hubble). Credit: NASA, ESA, Digitized Sky Survey, Roeland van der Marel (STScI) (CC BY 4.0 (ESA/Hubble)).",vfe:true};
-if(!PHOTOS["Small Magellanic Cloud"])PHOTOS["Small Magellanic Cloud"]={file:'photos/small-magellanic-cloud.jpg',cap:"Real image from the NASA Image Library: Taken Under the Wing of the Small Magellanic Cloud (PIA16884). Credit: NASA.",vfe:true};
-if(!PHOTOS["Mercury"])PHOTOS["Mercury"]={file:'photos/mercury.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Venus"])PHOTOS["Venus"]={file:'photos/venus.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
+if(!PHOTOS["Small Magellanic Cloud"])PHOTOS["Small Magellanic Cloud"]={file:'photos/small-magellanic-cloud.jpg',cap:"Real image from the NASA Image Library: Taken Under the Wing of the Small Magellanic Cloud (PIA16884). Credit: NASA/CXC/JPL-Caltech/STScI.",vfe:true};
+if(!PHOTOS["Mercury"])PHOTOS["Mercury"]={file:'photos/mercury.jpg',cap:"Real photo from a NASA mission. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington (PIA15162).",vfe:false};
+if(!PHOTOS["Venus"])PHOTOS["Venus"]={file:'photos/venus.jpg',cap:"Real photo from a NASA mission. Credit: NASA/JPL-Caltech (PIA23791).",vfe:false};
 if(!PHOTOS["Earth"])PHOTOS["Earth"]={file:'photos/earth.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Mars"])PHOTOS["Mars"]={file:'photos/mars.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
+if(!PHOTOS["Mars"])PHOTOS["Mars"]={file:'photos/mars.jpg',cap:"Real photo from a NASA mission. Credit: NASA/USGS (PIA04304).",vfe:false};
 if(!PHOTOS["Jupiter"])PHOTOS["Jupiter"]={file:'photos/jupiter.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
 if(!PHOTOS["Saturn"])PHOTOS["Saturn"]={file:'photos/saturn.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Uranus"])PHOTOS["Uranus"]={file:'photos/uranus.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Neptune"])PHOTOS["Neptune"]={file:'photos/neptune.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Pluto"])PHOTOS["Pluto"]={file:'photos/pluto.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
+if(!PHOTOS["Uranus"])PHOTOS["Uranus"]={file:'photos/uranus.jpg',cap:"Real photo from a NASA mission. Credit: NASA/JPL-Caltech (PIA18182).",vfe:false};
+if(!PHOTOS["Neptune"])PHOTOS["Neptune"]={file:'photos/neptune.jpg',cap:"Real photo from a NASA mission. Credit: NASA/JPL (PIA01492).",vfe:false};
+if(!PHOTOS["Pluto"])PHOTOS["Pluto"]={file:'photos/pluto.jpg',cap:"Real photo from a NASA mission. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.",vfe:false};
 if(!PHOTOS["Ceres"])PHOTOS["Ceres"]={file:'photos/ceres.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
 if(!PHOTOS["Moon"])PHOTOS["Moon"]={file:'photos/moon.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
 if(!PHOTOS["Io"])PHOTOS["Io"]={file:'photos/io.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Europa"])PHOTOS["Europa"]={file:'photos/europa.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Ganymede"])PHOTOS["Ganymede"]={file:'photos/ganymede.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Callisto"])PHOTOS["Callisto"]={file:'photos/callisto.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Titan"])PHOTOS["Titan"]={file:'photos/titan.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Enceladus"])PHOTOS["Enceladus"]={file:'photos/enceladus.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Mimas"])PHOTOS["Mimas"]={file:'photos/mimas.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Iapetus"])PHOTOS["Iapetus"]={file:'photos/iapetus.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Hyperion"])PHOTOS["Hyperion"]={file:'photos/hyperion.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Miranda"])PHOTOS["Miranda"]={file:'photos/miranda.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Triton"])PHOTOS["Triton"]={file:'photos/triton.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Phobos"])PHOTOS["Phobos"]={file:'photos/phobos.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Deimos"])PHOTOS["Deimos"]={file:'photos/deimos.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Charon"])PHOTOS["Charon"]={file:'photos/charon.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
+if(!PHOTOS["Europa"])PHOTOS["Europa"]={file:'photos/europa.jpg',cap:"Real photo from a NASA mission. Credit: NASA/JPL-Caltech/SETI Institute (PIA19048).",vfe:false};
+if(!PHOTOS["Ganymede"])PHOTOS["Ganymede"]={file:'photos/ganymede.jpg',cap:"Real photo from a NASA mission. Credit: NASA/JPL-Caltech/SwRI/MSSS (PIA24681).",vfe:false};
+if(!PHOTOS["Callisto"])PHOTOS["Callisto"]={file:'photos/callisto.jpg',cap:"Real photo from a NASA mission. Credit: NASA/JPL/DLR (PIA03456).",vfe:false};
+if(!PHOTOS["Titan"])PHOTOS["Titan"]={file:'photos/titan.jpg',cap:"Real photo from a NASA mission. Credit: NASA/JPL-Caltech/Space Science Institute (PIA14909).",vfe:false};
+if(!PHOTOS["Enceladus"])PHOTOS["Enceladus"]={file:'photos/enceladus.jpg',cap:"Real photo from a NASA mission. Credit: NASA/JPL-Caltech/Space Science Institute (PIA17184).",vfe:false};
+if(!PHOTOS["Mimas"])PHOTOS["Mimas"]={file:'photos/mimas.jpg',cap:"Real photo from a NASA mission. Credit: NASA/JPL/Space Science Institute (PIA12739).",vfe:false};
+if(!PHOTOS["Iapetus"])PHOTOS["Iapetus"]={file:'photos/iapetus.jpg',cap:"Real photo from a NASA mission. Credit: NASA/JPL/Space Science Institute (PIA11690).",vfe:false};
+if(!PHOTOS["Hyperion"])PHOTOS["Hyperion"]={file:'photos/hyperion.jpg',cap:"Real photo from a NASA mission. Credit: NASA/JPL/Space Science Institute (PIA07740).",vfe:false};
+if(!PHOTOS["Miranda"])PHOTOS["Miranda"]={file:'photos/miranda.jpg',cap:"Real photo from a NASA mission. Credit: NASA/JPL (PIA00141).",vfe:false};
+if(!PHOTOS["Triton"])PHOTOS["Triton"]={file:'photos/triton.jpg',cap:"Real photo from a NASA mission. Credit: NASA/JPL/USGS (PIA00317).",vfe:false};
+if(!PHOTOS["Phobos"])PHOTOS["Phobos"]={file:'photos/phobos.jpg',cap:"Real photo from a NASA mission. Credit: NASA/JPL-Caltech/University of Arizona (PIA10369).",vfe:false};
+if(!PHOTOS["Deimos"])PHOTOS["Deimos"]={file:'photos/deimos.jpg',cap:"Real photo from a NASA mission. Credit: NASA/JPL-Caltech/University of Arizona (PIA11826).",vfe:false};
+if(!PHOTOS["Charon"])PHOTOS["Charon"]={file:'photos/charon.jpg',cap:"Real photo from a NASA mission. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute (PIA19968).",vfe:false};
 if(!PHOTOS["Vesta"])PHOTOS["Vesta"]={file:'photos/vesta.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
 if(!PHOTOS["Bennu"])PHOTOS["Bennu"]={file:'photos/bennu.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Eros"])PHOTOS["Eros"]={file:'photos/eros.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Comet 67P (Churyumov\u2013Gerasimenko)"])PHOTOS["Comet 67P (Churyumov\u2013Gerasimenko)"]={file:'photos/comet-67p-churyumov-gerasimenko.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
-if(!PHOTOS["Halley's Comet"])PHOTOS["Halley's Comet"]={file:'photos/halley-s-comet.jpg',cap:"Real photo from a NASA mission. Credit: NASA.",vfe:false};
+if(!PHOTOS["Eros"])PHOTOS["Eros"]={file:'photos/eros.jpg',cap:"Real photo from a NASA mission. Credit: NASA/JPL/JHUAPL (PIA02467).",vfe:false};
+if(!PHOTOS["Comet 67P (Churyumov\u2013Gerasimenko)"])PHOTOS["Comet 67P (Churyumov\u2013Gerasimenko)"]={file:'photos/comet-67p-churyumov-gerasimenko.jpg',cap:"Real photo from ESA's Rosetta spacecraft, 31 January 2015, made smaller. Credit: ESA/Rosetta/NAVCAM (CC BY-SA IGO 3.0).",vfe:false};
+if(!PHOTOS["Halley's Comet"])PHOTOS["Halley's Comet"]={file:'photos/halley-s-comet.jpg',cap:"Real photo of the nucleus from ESA's Giotto spacecraft, 1986. Credit: Halley Multicolor Camera Team, Giotto Project, ESA. ESA images are for educational and informational use.",vfe:false};
 if(!PHOTOS["Sun"])PHOTOS["Sun"]={file:'photos/sun.jpg',cap:"Real image from the NASA Image Library: NASA's SDO Sees Giant Filament on the Sun (GSFC_20171208_Archive_e000790). Credit: NASA.",vfe:false};
-if(!PHOTOS["Sedna"])PHOTOS["Sedna"]={file:'photos/sedna.jpg',cap:"Real image from the NASA Image Library: Sedna Discovery Image (PIA05568). Credit: NASA.",vfe:false};
-if(!PHOTOS["Apophis"])PHOTOS["Apophis"]={file:'photos/apophis.jpg',cap:"Real image from the NASA Image Library: Radar Observations of Asteroid 99942 Apophis (PIA24168). Credit: NASA.",vfe:false};
-if(!PHOTOS["Comet Tempel 1"])PHOTOS["Comet Tempel 1"]={file:'photos/comet-tempel-1.jpg',cap:"Real image from the NASA Image Library: Tempel 1 Nucleus (PIA02119). Credit: NASA.",vfe:false};
-if(!PHOTOS["Comet Hale\u2013Bopp"])PHOTOS["Comet Hale\u2013Bopp"]={file:'photos/comet-hale-bopp.jpg',cap:"Real image from the NASA Image Library: Hubble Images of Comet Hale-Bopp (PIA01289). Credit: NASA.",vfe:false};
-if(!PHOTOS["Ariel"])PHOTOS["Ariel"]={file:'photos/ariel.jpg',cap:"Real image from the NASA Image Library: Ariel at Voyager Closest Approach (PIA00037). Credit: NASA.",vfe:false};
-if(!PHOTOS["Umbriel"])PHOTOS["Umbriel"]={file:'photos/umbriel.jpg',cap:"Real image from the NASA Image Library: Umbriel at Closest Approach (PIA00040). Credit: NASA.",vfe:false};
-if(!PHOTOS["Titania"])PHOTOS["Titania"]={file:'photos/titania.jpg',cap:"Real image from the NASA Image Library: Titania - Highest Resolution Voyager Picture (PIA00039). Credit: NASA.",vfe:false};
-if(!PHOTOS["Oberon"])PHOTOS["Oberon"]={file:'photos/oberon.jpg',cap:"Real image from the NASA Image Library: Oberon at Voyager Closest Approach (PIA00034). Credit: NASA.",vfe:false};
-if(!PHOTOS["Nereid"])PHOTOS["Nereid"]={file:'photos/nereid.jpg',cap:"Real image from the NASA Image Library: Nereid (PIA00054). Credit: NASA.",vfe:false};
-if(!PHOTOS["Tethys"])PHOTOS["Tethys"]={file:'photos/tethys.jpg',cap:"Real image from the NASA Image Library: Tethys (PIA02276). Credit: NASA.",vfe:false};
-if(!PHOTOS["Dione"])PHOTOS["Dione"]={file:'photos/dione.jpg',cap:"Real image from the NASA Image Library: Dione (PIA02244). Credit: NASA.",vfe:false};
-if(!PHOTOS["Rhea"])PHOTOS["Rhea"]={file:'photos/rhea.jpg',cap:"Real image from the NASA Image Library: Saturn With Rhea and Dione True Color (PIA00030). Credit: NASA.",vfe:false};
-if(!PHOTOS["Phoebe"])PHOTOS["Phoebe"]={file:'photos/phoebe.jpg',cap:"Real image from the NASA Image Library: Saturn Outer Satellite, Phoebe (PIA01965). Credit: NASA.",vfe:false};
-if(!PHOTOS["Amalthea"])PHOTOS["Amalthea"]={file:'photos/amalthea.jpg',cap:"Real image from the NASA Image Library: Bright Streak on Amalthea (PIA02532). Credit: NASA.",vfe:false};
-if(!PHOTOS["Himalia"])PHOTOS["Himalia"]={file:'photos/himalia.jpg',cap:"Real image from the NASA Image Library: Himalia, a Small Moon of Jupiter (PIA02881). Credit: NASA.",vfe:false};
-if(!PHOTOS["Nix"])PHOTOS["Nix"]={file:'photos/nix.jpg',cap:"Real image from the NASA Image Library: Pluto and its Moons: Charon, Nix, and Hydra (PIA12453). Credit: NASA.",vfe:false};
-if(!PHOTOS["Hydra"])PHOTOS["Hydra"]={file:'photos/hydra.jpg',cap:"Real image from the NASA Image Library: Pluto and its Moons: Charon, Nix, and Hydra (PIA12453). Credit: NASA.",vfe:false};
-if(!PHOTOS["Kerberos"])PHOTOS["Kerberos"]={file:'photos/kerberos.jpg',cap:"Real image from the NASA Image Library: Kerberos Revealed (PIA20034). Credit: NASA.",vfe:false};
-if(!PHOTOS["Alpha Centauri"])PHOTOS["Alpha Centauri"]={file:'photos/alpha-centauri.jpg',cap:"Real image from the NASA Image Library: Hubble's Best Image of Alpha Centauri A and B (GSFC_20171208_Archive_e000214). Credit: NASA.",vfe:false};
-if(!PHOTOS["Altair"])PHOTOS["Altair"]={file:'photos/altair.jpg',cap:"Real image from the NASA Image Library: Altair (PIA04204). Credit: NASA.",vfe:false};
-if(!PHOTOS["Fomalhaut"])PHOTOS["Fomalhaut"]={file:'photos/fomalhaut.jpg',cap:"Real image from the NASA Image Library: Circumstellar Disk Around Fomalhaut (PIA04942). Credit: NASA.",vfe:false};
-if(!PHOTOS["Betelgeuse"])PHOTOS["Betelgeuse"]={file:'photos/betelgeuse.jpg',cap:"Real image from the NASA Image Library: Betelgeuse Enigmatic Environment (PIA16680). Credit: NASA.",vfe:false};
-if(!PHOTOS["Pleiades (Seven Sisters)"])PHOTOS["Pleiades (Seven Sisters)"]={file:'photos/pleiades-seven-sisters.jpg',cap:"Real image from the NASA Image Library: Two Moons and the Pleiades from Mars (PIA06340). Credit: NASA.",vfe:false};
-if(!PHOTOS["Trifid Nebula"])PHOTOS["Trifid Nebula"]={file:'photos/trifid-nebula.jpg',cap:"Real image from the NASA Image Library: Trifid Nebula (PIA04220). Credit: NASA.",vfe:false};
+if(!PHOTOS["Sedna"])PHOTOS["Sedna"]={file:'photos/sedna.jpg',cap:"Real image from the NASA Image Library: Sedna Discovery Image (PIA05568). Credit: NASA/Caltech.",vfe:false};
+if(!PHOTOS["Apophis"])PHOTOS["Apophis"]={file:'photos/apophis.jpg',cap:"Real image from the NASA Image Library: Radar Observations of Asteroid 99942 Apophis (PIA24168). Credit: NASA/JPL-Caltech and NSF/AUI/GBO.",vfe:false};
+if(!PHOTOS["Comet Tempel 1"])PHOTOS["Comet Tempel 1"]={file:'photos/comet-tempel-1.jpg',cap:"Real image from the NASA Image Library: Tempel 1 Nucleus (PIA02119). Credit: NASA/JPL-Caltech/UMD.",vfe:false};
+if(!PHOTOS["Comet Hale\u2013Bopp"])PHOTOS["Comet Hale\u2013Bopp"]={file:'photos/comet-hale-bopp.jpg',cap:"Real image from the NASA Image Library: Hubble Images of Comet Hale-Bopp (PIA01289). Credit: NASA/JPL/STScI.",vfe:false};
+if(!PHOTOS["Ariel"])PHOTOS["Ariel"]={file:'photos/ariel.jpg',cap:"Real image from the NASA Image Library: Ariel at Voyager Closest Approach (PIA00037). Credit: NASA/JPL.",vfe:false};
+if(!PHOTOS["Umbriel"])PHOTOS["Umbriel"]={file:'photos/umbriel.jpg',cap:"Real image from the NASA Image Library: Umbriel at Closest Approach (PIA00040). Credit: NASA/JPL.",vfe:false};
+if(!PHOTOS["Titania"])PHOTOS["Titania"]={file:'photos/titania.jpg',cap:"Real image from the NASA Image Library: Titania - Highest Resolution Voyager Picture (PIA00039). Credit: NASA/JPL.",vfe:false};
+if(!PHOTOS["Oberon"])PHOTOS["Oberon"]={file:'photos/oberon.jpg',cap:"Real image from the NASA Image Library: Oberon at Voyager Closest Approach (PIA00034). Credit: NASA/JPL.",vfe:false};
+if(!PHOTOS["Nereid"])PHOTOS["Nereid"]={file:'photos/nereid.jpg',cap:"Real image from the NASA Image Library: Nereid (PIA00054). Credit: NASA/JPL.",vfe:false};
+if(!PHOTOS["Tethys"])PHOTOS["Tethys"]={file:'photos/tethys.jpg',cap:"Real image from the NASA Image Library: Tethys (PIA02276). Credit: NASA/JPL.",vfe:false};
+if(!PHOTOS["Dione"])PHOTOS["Dione"]={file:'photos/dione.jpg',cap:"Real image from the NASA Image Library: Dione (PIA02244). Credit: NASA/JPL.",vfe:false};
+if(!PHOTOS["Rhea"])PHOTOS["Rhea"]={file:'photos/rhea.jpg',cap:"Real image from the NASA Image Library: Saturn With Rhea and Dione True Color (PIA00030). Credit: NASA/JPL.",vfe:false};
+if(!PHOTOS["Phoebe"])PHOTOS["Phoebe"]={file:'photos/phoebe.jpg',cap:"Real image from the NASA Image Library: Saturn Outer Satellite, Phoebe (PIA01965). Credit: NASA/JPL.",vfe:false};
+if(!PHOTOS["Amalthea"])PHOTOS["Amalthea"]={file:'photos/amalthea.jpg',cap:"Real image from the NASA Image Library: Bright Streak on Amalthea (PIA02532). Credit: NASA/JPL/Cornell University.",vfe:false};
+if(!PHOTOS["Himalia"])PHOTOS["Himalia"]={file:'photos/himalia.jpg',cap:"Real image from the NASA Image Library: Himalia, a Small Moon of Jupiter (PIA02881). Credit: NASA/JPL/University of Arizona.",vfe:false};
+if(!PHOTOS["Nix"])PHOTOS["Nix"]={file:'photos/nix.jpg',cap:"Real image from the NASA Image Library: Pluto and its Moons: Charon, Nix, and Hydra (PIA12453). Credit: NASA, ESA, H. Weaver (JHUAPL), A. Stern (SwRI), and the HST Pluto Companion Search Team.",vfe:false};
+if(!PHOTOS["Hydra"])PHOTOS["Hydra"]={file:'photos/hydra.jpg',cap:"Real image from the NASA Image Library: Pluto and its Moons: Charon, Nix, and Hydra (PIA12453). Credit: NASA, ESA, H. Weaver (JHUAPL), A. Stern (SwRI), and the HST Pluto Companion Search Team.",vfe:false};
+if(!PHOTOS["Kerberos"])PHOTOS["Kerberos"]={file:'photos/kerberos.jpg',cap:"Real image from the NASA Image Library: Kerberos Revealed (PIA20034). Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.",vfe:false};
+if(!PHOTOS["Alpha Centauri"])PHOTOS["Alpha Centauri"]={file:'photos/alpha-centauri.jpg',cap:"Real image from the NASA Image Library: Hubble's Best Image of Alpha Centauri A and B (GSFC_20171208_Archive_e000214). Credit: ESA/NASA.",vfe:false};
+if(!PHOTOS["Altair"])PHOTOS["Altair"]={file:'photos/altair.jpg',cap:"Real image from the NASA Image Library: Altair (PIA04204). Credit: NASA/JPL/Caltech/Steve Golden.",vfe:false};
+if(!PHOTOS["Fomalhaut"])PHOTOS["Fomalhaut"]={file:'photos/fomalhaut.jpg',cap:"Real image from the NASA Image Library: Circumstellar Disk Around Fomalhaut (PIA04942). Credit: NASA/JPL/Caltech/Maxwell Telescope.",vfe:false};
+if(!PHOTOS["Betelgeuse"])PHOTOS["Betelgeuse"]={file:'photos/betelgeuse.jpg',cap:"Real image from the NASA Image Library: Betelgeuse Enigmatic Environment (PIA16680). Credit: ESA/Herschel/PACS/L. Decin et al. ESA images are for educational and informational use.",vfe:false};
+if(!PHOTOS["Pleiades (Seven Sisters)"])PHOTOS["Pleiades (Seven Sisters)"]={file:'photos/pleiades-seven-sisters.jpg',cap:"Real image from the NASA Image Library: Two Moons and the Pleiades from Mars (PIA06340). Credit: NASA/JPL/Cornell/Texas A&M.",vfe:false};
+if(!PHOTOS["Trifid Nebula"])PHOTOS["Trifid Nebula"]={file:'photos/trifid-nebula.jpg',cap:"Real image from the NASA Image Library: Trifid Nebula (PIA04220). Credit: 2MASS.",vfe:false};
 if(!PHOTOS["Lagoon Nebula"])PHOTOS["Lagoon Nebula"]={file:'photos/lagoon-nebula.jpg',cap:"Real image from the NASA Image Library: Hubble reveals heart of Lagoon Nebula (GSFC_20171208_Archive_e001955). Credit: NASA.",vfe:false};
-if(!PHOTOS["Helix Nebula"])PHOTOS["Helix Nebula"]={file:'photos/helix-nebula.jpg',cap:"Real image from the NASA Image Library: Iridescent Glory of Nearby Helix Nebula (PIA18164). Credit: NASA.",vfe:false};
-if(!PHOTOS["Ring Nebula"])PHOTOS["Ring Nebula"]={file:'photos/ring-nebula.jpg',cap:"Real image from the NASA Image Library: Hubble reveals the Ring Nebula\u2019s true shape (GSFC_20171208_Archive_e001464). Credit: NASA.",vfe:false};
-if(!PHOTOS["Crab Nebula"])PHOTOS["Crab Nebula"]={file:'photos/crab-nebula.jpg',cap:"Real image from the NASA Image Library: Most Detailed Image of the Crab Nebula (PIA03606). Credit: NASA.",vfe:false};
-if(!PHOTOS["Cassiopeia A"])PHOTOS["Cassiopeia A"]={file:'photos/cassiopeia-a.jpg',cap:"Real image from the NASA Image Library: Cassiopeia A: Death Becomes Her (PIA03519). Credit: NASA.",vfe:false};
-if(!PHOTOS["Omega Centauri"])PHOTOS["Omega Centauri"]={file:'photos/omega-centauri.jpg',cap:"Real image from the NASA Image Library: Omega Centauri Looks Radiant in Infrared (PIA10372). Credit: NASA.",vfe:false};
-if(!PHOTOS["IC 1613"])PHOTOS["IC 1613"]={file:'photos/ic-1613.jpg',cap:"Real image from the NASA Image Library: Irregular Dwarf Galaxy IC 1613 (PIA07911). Credit: NASA.",vfe:false};
-if(!PHOTOS["Fornax Cluster"])PHOTOS["Fornax Cluster"]={file:'photos/fornax-cluster.jpg',cap:"Real image from the NASA Image Library: Fornax Galaxy Cluster (PIA12835). Credit: NASA.",vfe:false};
+if(!PHOTOS["Helix Nebula"])PHOTOS["Helix Nebula"]={file:'photos/helix-nebula.jpg',cap:"Real image from the NASA Image Library: Iridescent Glory of Nearby Helix Nebula (PIA18164). Credit: NASA/STScI.",vfe:false};
+if(!PHOTOS["Ring Nebula"])PHOTOS["Ring Nebula"]={file:'photos/ring-nebula.jpg',cap:"Real image from the NASA Image Library: Hubble reveals the Ring Nebula\u2019s true shape (GSFC_20171208_Archive_e001464). Credit: NASA, ESA, C. R. O'Dell (Vanderbilt University), G. J. Ferland (University of Kentucky), W. J. Henney and M. Peimbert (National Autonomous University of Mexico); Large Binocular Telescope data: David Thompson (University of Arizona).",vfe:false};
+if(!PHOTOS["Crab Nebula"])PHOTOS["Crab Nebula"]={file:'photos/crab-nebula.jpg',cap:"Real image from the NASA Image Library: Most Detailed Image of the Crab Nebula (PIA03606). Credit: NASA/ESA/JPL/Arizona State Univ..",vfe:false};
+if(!PHOTOS["Cassiopeia A"])PHOTOS["Cassiopeia A"]={file:'photos/cassiopeia-a.jpg',cap:"Real image from the NASA Image Library: Cassiopeia A: Death Becomes Her (PIA03519). Credit: NASA/JPL-Caltech/STScI/CXC/SAO.",vfe:false};
+if(!PHOTOS["Omega Centauri"])PHOTOS["Omega Centauri"]={file:'photos/omega-centauri.jpg',cap:"Real image from the NASA Image Library: Omega Centauri Looks Radiant in Infrared (PIA10372). Credit: NASA/JPL-Caltech/NOAO/AURA/NSF.",vfe:false};
+if(!PHOTOS["IC 1613"])PHOTOS["IC 1613"]={file:'photos/ic-1613.jpg',cap:"Real image from the NASA Image Library: Irregular Dwarf Galaxy IC 1613 (PIA07911). Credit: NASA/JPL-Caltech/SSC.",vfe:false};
+if(!PHOTOS["Fornax Cluster"])PHOTOS["Fornax Cluster"]={file:'photos/fornax-cluster.jpg',cap:"Real image from the NASA Image Library: Fornax Galaxy Cluster (PIA12835). Credit: NASA/JPL-Caltech/UCLA.",vfe:false};
 if(!PHOTOS["Sunflower (M63)"])PHOTOS["Sunflower (M63)"]={file:'photos/sunflower-m63.jpg',cap:"Real image from the NASA Image Library: A galactic sunflower (hubble-sees-a-galactic-sunflower_21136469209_o). Credit: NASA.",vfe:false};
-if(!PHOTOS["Cartwheel Galaxy"])PHOTOS["Cartwheel Galaxy"]={file:'photos/cartwheel-galaxy.jpg',cap:"Real image from the NASA Image Library: A Stellar Ripple (PIA03296). Credit: NASA.",vfe:false};
-if(!PHOTOS["Virgo Galaxy (M 87)"])PHOTOS["Virgo Galaxy (M 87)"]={file:'photos/virgo-galaxy-m-87.jpg',cap:"Real image from the NASA Image Library: Spitzer Captures Messier 87 (PIA23122). Credit: NASA.",vfe:false};
+if(!PHOTOS["Cartwheel Galaxy"])PHOTOS["Cartwheel Galaxy"]={file:'photos/cartwheel-galaxy.jpg',cap:"Real image from the NASA Image Library: A Stellar Ripple (PIA03296). Credit: NASA/JPL-Caltech.",vfe:false};
+if(!PHOTOS["Virgo Galaxy (M 87)"])PHOTOS["Virgo Galaxy (M 87)"]={file:'photos/virgo-galaxy-m-87.jpg',cap:"Real image from the NASA Image Library: Spitzer Captures Messier 87 (PIA23122). Credit: NASA/JPL-Caltech/IPAC/Event Horizon Telescope Collaboration.",vfe:false};
 if(!PHOTOS["Hygiea"])PHOTOS["Hygiea"]={file:'photos/hygiea.jpg',cap:"Real image from ESO: SPHERE image of Hygiea. Credit: ESO/P. Vernazza et al./MISTRAL algorithm (ONERA/CNRS) (CC BY 4.0).",vfe:false};
 if(!PHOTOS["Psyche"])PHOTOS["Psyche"]={file:'photos/psyche.jpg',cap:"Real image from ESO: Kalliope and Psyche. Credit: ESO/Vernazza et al./MISTRAL algorithm (ONERA/CNRS) (CC BY 4.0).",vfe:false};
 if(!PHOTOS["Antares"])PHOTOS["Antares"]={file:'photos/antares.jpg',cap:"Real image from ESO: VLTI reconstructed view of the surface of Antares. Credit: ESO/K. Ohnaka (CC BY 4.0).",vfe:false};
@@ -2034,6 +2038,9 @@ function sndCredit(key){const S=SOUNDS[key], c=$('sndCr'); c.innerHTML='♪ '+S.
 function sndTo(view){SND_ID=view; sndPlay(view);}
 function sndDuck(on){SND_DUCK=on; if(SND_A&&ACX)sndRamp(SND_A.g,sndLevel(),0.8);}
 function sndStop(){if(SND_A){const o=SND_A; SND_A=null; if(ACX)sndRamp(o.g,0,1); setTimeout(()=>{o.el.pause();o.src.disconnect();},1100);} $('sndCr').hidden=true;}
+/* the story pages (age-of-aquarius.html) carry the music on from here: which track, how far in, and whether Sound is on (26 Dec 2026) */
+addEventListener('pagehide',()=>{try{const o=SND_A&&SOUNDS[SND_A.key]; sessionStorage.setItem('galaxyMusic',JSON.stringify({on:narrOn,f:o?o.f:'',t:o?SND_A.el.currentTime:0,n:o?o.t:'',c:o?o.cr:''}));}catch(e){}});
+addEventListener('load',()=>{try{const m=JSON.parse(sessionStorage.getItem('galaxyMusic')||'{}'); if(m.on===false&&narrOn)$('sndSw').click();}catch(e){}});
 document.addEventListener('visibilitychange',()=>{if(!ACX)return; if(document.hidden)ACX.suspend(); else if(narrOn)ACX.resume();});
 const LAYERS=[['Planets and moons',()=>PLANETS.some(p=>p.show),v=>{for(const p of PLANETS)if(p.show!==v)p.row.click();}],
   ['Nearby stars',()=>showStars,()=>$('lgStars').click()],
