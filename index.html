@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Our Solar System in the Galaxy</title>
+<title>Our Observable Universe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet">
@@ -230,6 +230,7 @@ body.more .laypop{display:none}
 .mc .ans{margin:4px 0 0;font-weight:600}
 .mc .go{font-size:12px;padding:4px 10px;margin-top:2px}
 @media (max-width:520px){.vtitle{white-space:normal;letter-spacing:.18em}}
+#ageView{position:fixed;inset:0;z-index:60;background:#070B12}#ageView[hidden]{display:none}#ageView iframe{display:block;width:100%;height:100%;border:0}
 @media (max-width:520px){#ageBtn{display:none}header{padding:10px 12px}.search{left:12px;top:110px}.ladder{left:12px;transform:none;max-width:calc(100% - 70px)}.orbsw{left:12px}}
 .story figure.ph{margin:8px 0 10px}.story figure.ph img{width:100%;border-radius:8px;display:block}.story figure.ph figcaption{font-size:11px;opacity:.75;margin:4px 0 6px;line-height:1.35}.story .vfe{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 #narr{pointer-events:none}
@@ -259,12 +260,13 @@ body.narrowUI #rungs{flex-wrap:wrap;justify-content:center;overflow:visible;row-
 </style>
 </head>
 <body>
+<div id="ageView" hidden></div>
 <header>
   <div class="titles">
-    <h1>Our Solar System in the Galaxy</h1>
+    <h1>Our Observable Universe</h1>
     <p class="intro">The Sun carries the planets on a long journey around the centre of the Milky Way. Each line is the path a body has travelled. Click any object for its story.</p>
   </div>
-  <div class="hbtns"><button id="moreBtn" aria-expanded="false" aria-controls="moreDrawer">☰ More</button><button id="tourBtn">Play the tour</button><button id="ageBtn" onclick="location.href='age-of-aquarius.html'">Age of Aquarius</button><button id="theme" aria-pressed="true">Paper</button></div>
+  <div class="hbtns"><button id="moreBtn" aria-expanded="false" aria-controls="moreDrawer">☰ More</button><button id="tourBtn">Play the tour</button><button id="ageBtn" onclick="openAge()">Age of Aquarius</button><button id="theme" aria-pressed="true">Paper</button></div>
 </header>
 
 <div class="wrap">
@@ -324,7 +326,7 @@ body.narrowUI #rungs{flex-wrap:wrap;justify-content:center;overflow:visible;row-
     <div class="panel" id="p-explore" role="tabpanel" aria-labelledby="t-explore">
       <section>
         <h2>Stories</h2>
-        <div class="btns"><button onclick="location.href='age-of-aquarius.html'">Are we in the Age of Aquarius?</button></div>
+        <div class="btns"><button onclick="openAge()">Are we in the Age of Aquarius?</button></div>
       </section>
       <section>
         <h2>Centre on</h2>
@@ -1969,7 +1971,7 @@ function narrHide(){const n=$('narr'); n.style.display='none'; n.dataset.on='';}
 const VFILE={inner:'inner',hood:'hood',above:'milkyway',lg:'localgroup',nearby:'nearby',obs:'observable'};
 let VOICE_EL=null;
 function voiceStop(){if(VOICE_EL){const v=VOICE_EL; VOICE_EL=null; v.el.onended=v.el.onerror=null; v.el.pause(); try{v.src.disconnect();}catch(e){}} if(window.speechSynthesis)speechSynthesis.cancel();}
-function sayLine(file,txt,done){voiceStop(); let fin=false; const end=()=>{if(fin)return; fin=true; done();};
+function sayLine(file,txt,done){voiceStop(); if(AGE)return; let fin=false; const end=()=>{if(fin)return; fin=true; done();};
   const speak=()=>{if(fin)return; if(!window.speechSynthesis)return end(); const u=new SpeechSynthesisUtterance(txt); if(NARR_VOICE){u.voice=NARR_VOICE;u.lang=NARR_VOICE.lang;} u.rate=0.95; u.onend=end; u.onerror=end; speechSynthesis.speak(u);};
   if(!ACX||!file)return speak();
   try{const el=new Audio('voice/'+file+'.m4a'), src=ACX.createMediaElementSource(el), sh=ACX.createBiquadFilter(), vg=ACX.createGain();
@@ -1998,7 +2000,7 @@ function sndStart(){try{if(!ACX)ACX=new (window.AudioContext||window.webkitAudio
 {const go=e=>{for(const k of ['pointerdown','keydown'])removeEventListener(k,go,true); if(ACX)return;
    if(e.target&&e.target.closest&&e.target.closest('#sndSw')){try{ACX=new (window.AudioContext||window.webkitAudioContext)();}catch(x){} return;}
    if(!narrOn)return; try{ACX=new (window.AudioContext||window.webkitAudioContext)(); ACX.resume();}catch(x){}   // audio unlocked inside the tap itself
-   setTimeout(()=>{const id=narrId||NARR_AT||'inner'; narrId=null; SND_ID=null;
+   setTimeout(()=>{if(AGE)return; const id=narrId||NARR_AT||'inner'; narrId=null; SND_ID=null;
      if(tour){narrId=id; sndTo(id); if(tour.i>=0&&!TOUR_TALK)tourSay(tour.i);} else narrTo(id);},0);};   // during the tour: music only, the tour has its own voice   // the rest after the tap, so a tap on Next or Stop still works
  for(const k of ['pointerdown','keydown'])addEventListener(k,go,true);}
 /* Soundtrack: the Orbit music (added 26 Dec 2026) takes turns with real space sounds, one set per zoom-ladder view, crossfaded as the view changes and turned down while
@@ -2022,7 +2024,7 @@ const VIEW_SND={inner:['orbit_inner','mars','orbit_inner','saturn'],hood:['orbit
 let ACX=null, SND_A=null, SND_ID=null, SND_DUCK=false; const SND_I={};
 function sndLevel(){return SND_DUCK?0.16:0.6;}
 function sndRamp(g,v,sec){const n=ACX.currentTime; g.gain.cancelScheduledValues(n); g.gain.setValueAtTime(g.gain.value,n); g.gain.linearRampToValueAtTime(v,n+sec);}
-function sndPlay(view,cont){if(!narrOn||!ACX)return; const L=VIEW_SND[view]; if(!L)return;
+function sndPlay(view,cont){if(!narrOn||!ACX||AGE)return; const L=VIEW_SND[view]; if(!L)return;
   const i=(SND_I[view]||0)%L.length, key=L[i]; SND_I[view]=i+1; if(!cont&&SND_A&&SND_A.key===key&&!SND_A.el.paused)return;
   const XF=cont?3:2.5; const old=SND_A; if(old){old.el.ontimeupdate=old.el.onended=null; sndRamp(old.g,0,XF); setTimeout(()=>{old.el.pause();old.src.disconnect();},XF*1000+200);}
   const el=new Audio(SOUNDS[key].f), src=ACX.createMediaElementSource(el), g=ACX.createGain(); g.gain.value=0; src.connect(g).connect(ACX.destination);
@@ -2038,9 +2040,17 @@ function sndCredit(key){const S=SOUNDS[key], c=$('sndCr'); c.innerHTML='♪ '+S.
 function sndTo(view){SND_ID=view; sndPlay(view);}
 function sndDuck(on){SND_DUCK=on; if(SND_A&&ACX)sndRamp(SND_A.g,sndLevel(),0.8);}
 function sndStop(){if(SND_A){const o=SND_A; SND_A=null; if(ACX)sndRamp(o.g,0,1); setTimeout(()=>{o.el.pause();o.src.disconnect();},1100);} $('sndCr').hidden=true;}
-/* the story pages (age-of-aquarius.html) carry the music on from here: which track, how far in, and whether Sound is on (26 Dec 2026) */
-addEventListener('pagehide',()=>{try{const o=SND_A&&SOUNDS[SND_A.key]; sessionStorage.setItem('galaxyMusic',JSON.stringify({on:narrOn,f:o?o.f:'',t:o?SND_A.el.currentTime:0,n:o?o.t:'',c:o?o.cr:''}));}catch(e){}});
-addEventListener('load',()=>{try{const m=JSON.parse(sessionStorage.getItem('galaxyMusic')||'{}'); if(m.on===false&&narrOn)$('sndSw').click();}catch(e){}});
+/* Age of Aquarius is part of this page (26 Dec 2026): it opens over the simulation at #age-of-aquarius, from its own file. The simulation waits and its sound stops; Sound on or off is shared both ways. */
+let AGE=null;
+function openAge(){if(location.hash!=='#age-of-aquarius')location.hash='age-of-aquarius'; ageSync();}
+function closeAge(){if(location.hash)history.pushState(null,'',location.pathname+location.search); ageSync();}
+function ageSync(){const want=location.hash==='#age-of-aquarius'; if(want===!!AGE)return; const v=$('ageView');
+  if(want){stopTour(); narrStop(); narrT=0; narrId=null; sndStop(); SND_ID=null; try{sessionStorage.setItem('galaxyMusic',JSON.stringify({on:narrOn}));}catch(e){}
+    AGE=document.createElement('iframe'); AGE.title='Are we in the Age of Aquarius?'; AGE.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; AGE.src='age-of-aquarius.html'; AGE.onload=()=>{if(AGE)AGE.contentWindow.focus();};
+    v.append(AGE); v.hidden=false; document.title='Are we in the Age of Aquarius? · Our Observable Universe';}
+  else{let on=narrOn; try{on=AGE.contentWindow.MUSIC().on;}catch(e){} AGE.remove(); AGE=null; v.hidden=true; document.title='Our Observable Universe'; $('ageBtn').focus({preventScroll:true});
+    if(on!==narrOn)$('sndSw').click(); else if(narrOn&&ACX)sndStart(); else if(showCC)narrTo(NARR_AT||'inner');}}
+for(const k of ['hashchange','popstate'])addEventListener(k,ageSync);
 document.addEventListener('visibilitychange',()=>{if(!ACX)return; if(document.hidden)ACX.suspend(); else if(narrOn)ACX.resume();});
 const LAYERS=[['Planets and moons',()=>PLANETS.some(p=>p.show),v=>{for(const p of PLANETS)if(p.show!==v)p.row.click();}],
   ['Nearby stars',()=>showStars,()=>$('lgStars').click()],
@@ -2712,6 +2722,7 @@ function closeFx(){}   // effects now sit inside Layers (13 Dec 2026)
 let lastMs=performance.now(), frameN=0;
 function frame(ms){
   const dt=Math.min(0.1,Math.max(0,(ms-lastMs)/1000)); lastMs=ms;
+  if(AGE){requestAnimationFrame(frame);return;}   // Age of Aquarius is open on top
   if(playing&&dt>0){sunPos(t,tmp);t+=speed*speedMul*dt;sunPos(t,tmp2);travelled+=Math.hypot(tmp2[0]-tmp[0],tmp2[1]-tmp[1],tmp2[2]-tmp[2]);}
   for(const tr of allTrails())stepTrail(tr,t);
   if(tour&&playing){tour.left-=dt*Math.min(4,Math.max(0.25,speedMul)); if(TOUR_TALK)tour.left=Math.max(tour.left,1.5); if(tour.left<=0)nextStep();}   // never cut the voice off   // slower = longer steps
@@ -2726,6 +2737,7 @@ resize(); buildLegend(); applyPreset(PRESETS[0],true); startTour(true);
 paintTex(); measureUI(); window.addEventListener('load',()=>{paintTex();measureUI();});
 try{const k=localStorage.getItem('galaxyTab'); if(TABS.includes(k))showTab(k);}catch(e){}
 requestAnimationFrame(frame);
+ageSync();   // opened from a link straight to Age of Aquarius
 window.SIM={sunPos,planetPos,PLANETS,ECL2GAL,cam,get t(){return t;}};   // for checking in the console
 </script>
 </body>

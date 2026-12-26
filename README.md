@@ -1,10 +1,10 @@
-# Our Solar System in the Galaxy
+# Our Observable Universe
 
 An interactive 3D journey from the inner planets out to the observable universe, at true scale, with a narrator, music, real sounds from space and maths questions for Years 7 to 12.
 
 **Open it:** https://mathistic.github.io/galaxy/ or https://ourgalaxy.pages.dev/
 
-**Story:** [Are we in the Age of Aquarius?](https://mathistic.github.io/galaxy/age-of-aquarius.html)
+**Story:** [Are we in the Age of Aquarius?](https://mathistic.github.io/galaxy/#age-of-aquarius)
 
 A static site: open `index.html` through any web server.
 

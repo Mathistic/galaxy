@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Are we in the Age of Aquarius?</title>
+<script>/* part of the main page: opened on its own, it goes there (add ?alone to test it by itself) */if(top===self&&!location.search.includes('alone'))location.replace((location.protocol==='file:'?'index.html':'./')+'#age-of-aquarius');</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&display=block">
 <style>
 :root{/* four text sizes only: title, heading, reading text, labels */--t1:32px;--t2:22px;--t3:18px;--t4:14px;--panel:#0E141D;--edge:#26405A;--sky:#5CC3EA;--ink:#ECE8DF;--mauve:#A9A2AC;--lemon:#E0C33E;--soft:#cfcac0}
@@ -44,7 +45,7 @@ details p{margin:6px 0;color:var(--soft)}
 @media(max-width:900px){:root{--t1:28px;--t2:20px;--t3:17px}}
 .three p,.cap,details p,.src{font-size:var(--t3)}.src{font-size:var(--t4)}button,.nav button,summary{font-size:var(--t4)}.nav button{font-size:var(--t3)}
 </style></head><body><div class="wrap">
-<div class="line hd"><a class="brand" href="./">← Our Solar System in the Galaxy</a><span id="mcr" aria-live="polite"></span><button id="snd" role="switch" aria-checked="true"><i></i>Sound</button></div>
+<div class="line hd"><a class="brand" href="./">← Our Observable Universe</a><span id="mcr" aria-live="polite"></span><button id="snd" role="switch" aria-checked="true"><i></i>Sound</button></div>
 <h1>Are we in the Age of Aquarius?</h1>
 <div id="story" class="panel">
 <div class="line sh"><h3 id="sh"></h3><span id="sno"></span></div>
@@ -370,5 +371,6 @@ go(0);requestAnimationFrame(story);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(vs===1){vo.pause();vs=3;}}else if(vs===3){vs=1;vo.play().catch(()=>{vs=0;});}
   if(cur&&on&&!mute){if(document.hidden){cut();cur.pause();}else cur.play().catch(()=>{});}});
  addEventListener('pagehide',()=>{vo.pause();cut();if(cur)cur.pause();try{sessionStorage.setItem('galaxyMusic',JSON.stringify({on}));}catch(e){}});
+ if(parent!==self){document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();parent.closeAge();});addEventListener('keydown',e=>{if(e.key==='Escape')parent.closeAge();});}
  window.MUSIC=()=>({el:cur,old:old&&!old.paused,on,f:cur&&cur.q.f,t:cur&&cur.currentTime,paused:cur&&cur.paused,v:cur&&cur.volume,say:vs,vt:vo.currentTime,vd:vo.duration,vsrc:!!vo.src});}
 </script></body></html>
